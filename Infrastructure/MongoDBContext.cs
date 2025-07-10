@@ -1,22 +1,28 @@
 ﻿using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using u_navigator_backend.Domain.Models.Posts;
+using u_navigator_backend.Domain.Models.User;
 using u_navigator_backend.Infrastructure.Configurations;
-using u_navigator_backend.Domain.Models;
 
 namespace u_navigator_backend.Infrastructure
 {
     public class MongoDBContext
     {
-        private readonly IMongoDatabase _database;
+        private readonly IMongoDatabase _userDb;
+        private readonly IMongoDatabase _postDb;
+
 
         public MongoDBContext(IOptions<MongoDBSettings> settings)
         {
             var client = new MongoClient(settings.Value.ConnectionString);
-            _database = client.GetDatabase(settings.Value.DatabaseName);
+            _userDb = client.GetDatabase(settings.Value.UserDatabaseName);
+            _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
         }
 
-        public IMongoCollection<User> Users => _database.GetCollection<User>("Users");
-        public IMongoCollection<Student> Students => _database.GetCollection<Student>("Users_Studnets");
-        public IMongoCollection<Consultant> Consultants => _database.GetCollection<Consultant>("Users_Consultants");
+        public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
+        public IMongoCollection<Student> Students => _userDb.GetCollection<Student>("Users_Studnets");
+        public IMongoCollection<Consultant> Consultants => _userDb.GetCollection<Consultant>("Users_Consultants");
+
+        public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
     }
 }

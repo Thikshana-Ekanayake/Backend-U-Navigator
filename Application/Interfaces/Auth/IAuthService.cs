@@ -1,6 +1,6 @@
-﻿using u_navigator_backend.Application.DTOs;
+﻿using u_navigator_backend.Application.DTOs.Auth;
 
-namespace u_navigator_backend.Application.Interfaces
+namespace u_navigator_backend.Application.Interfaces.Auth
 {
     public interface IAuthService
     {

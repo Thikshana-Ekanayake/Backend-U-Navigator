@@ -1,14 +1,19 @@
-using MongoDB.Driver;
-using System.Security.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using u_navigator_backend.Infrastructure.Configurations;
-using u_navigator_backend.Infrastructure;
-using u_navigator_backend.Infrastructure.Repositories;
-using u_navigator_backend.Application.Interfaces;
-using u_navigator_backend.Application.Services;
+using MongoDB.Driver;
+using System.Security.Authentication;
 using System.Text;
-using u_navigator_backend.Infrastructure.Repositories.Interfaces;
+using u_navigator_backend.Application.Interfaces;
+using u_navigator_backend.Application.Interfaces.Auth;
+using u_navigator_backend.Application.Interfaces.Posts;
+using u_navigator_backend.Application.Services;
+using u_navigator_backend.Infrastructure;
+using u_navigator_backend.Infrastructure.Configurations;
+using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
+using u_navigator_backend.Infrastructure.Repositories.Posts;
+using u_navigator_backend.Infrastructure.Repositories.User;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -49,8 +54,14 @@ builder.Services.AddSingleton<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IStudentRepository, StudentRepository>();
 builder.Services.AddSingleton<IConsultantRepository, ConsultantRepository>();
 
+
+builder.Services.AddScoped<ICommunityPostRepository, CommunityPostRepository>();
+
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICommunityPostService, CommunityPostService>();
+
 
 
 var app = builder.Build();

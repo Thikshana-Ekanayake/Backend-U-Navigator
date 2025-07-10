@@ -1,9 +1,9 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Bson;
 
-namespace u_navigator_backend.Domain.Models
+namespace u_navigator_backend.Domain.Models.User
 {
-    public class Consultant
+    public class Student
     {
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]
@@ -13,10 +13,10 @@ namespace u_navigator_backend.Domain.Models
         [BsonRepresentation(BsonType.ObjectId)]
         public string UserId { get; set; } = string.Empty; // Reference to User collection
 
-        [BsonElement("expertise")]
-        public string Expertise { get; set; } = string.Empty;
+        [BsonElement("university")]
+        public string University { get; set; } = string.Empty;
 
-        [BsonElement("yearsOfExperience")]
-        public int YearsOfExperience { get; set; }
+        [BsonElement("degree")]
+        public string Degree { get; set; } = string.Empty;
     }
 }

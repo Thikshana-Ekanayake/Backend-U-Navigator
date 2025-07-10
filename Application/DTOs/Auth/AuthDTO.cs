@@ -1,4 +1,4 @@
-﻿namespace u_navigator_backend.Application.DTOs
+﻿namespace u_navigator_backend.Application.DTOs.Auth
 {
     public class RegisterDto
     {

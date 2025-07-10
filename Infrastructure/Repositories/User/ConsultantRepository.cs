@@ -1,9 +1,9 @@
 ﻿using MongoDB.Driver;
-using u_navigator_backend.Domain.Models;
-using u_navigator_backend.Infrastructure;
+using u_navigator_backend.Domain.Models.User;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 
-namespace u_navigator_backend.Infrastructure.Repositories
+namespace u_navigator_backend.Infrastructure.Repositories.User
 {
     public class ConsultantRepository : IConsultantRepository
     {

@@ -1,7 +1,6 @@
-﻿using u_navigator_backend.Domain.Models;
-
-namespace u_navigator_backend.Infrastructure.Repositories.Interfaces
+﻿namespace u_navigator_backend.Infrastructure.Repositories.Interfaces.User
 {
+    using u_navigator_backend.Domain.Models.User;
     public interface IUserRepository
     {
         Task<User?> GetUserByEmailAsync(string email);
