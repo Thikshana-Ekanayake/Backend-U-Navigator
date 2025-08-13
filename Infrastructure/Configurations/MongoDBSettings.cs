@@ -6,5 +6,7 @@
         public string ConnectionString { get; set; } = string.Empty;
         public string UserDatabaseName { get; set; } = string.Empty;
         public string PostsDatabaseName { get; set; } = string.Empty;
+        
+        public string UniversitiesDatabaseName { get; set; } = string.Empty;
     }
 }

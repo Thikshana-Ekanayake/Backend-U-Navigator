@@ -6,13 +6,16 @@ using System.Text;
 using u_navigator_backend.Application.Interfaces;
 using u_navigator_backend.Application.Interfaces.Auth;
 using u_navigator_backend.Application.Interfaces.Posts;
+using u_navigator_backend.Application.Interfaces.University;
 using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.University;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Posts;
+using u_navigator_backend.Infrastructure.Repositories.University;
 using u_navigator_backend.Infrastructure.Repositories.User;
 
 
@@ -62,6 +65,8 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICommunityPostService, CommunityPostService>();
 
+builder.Services.AddScoped<IUniversityRepository, UniversityRepository>();
+builder.Services.AddScoped<IUniversityService, UniversityService>();
 
 
 var app = builder.Build();
