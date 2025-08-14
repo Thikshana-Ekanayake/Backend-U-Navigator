@@ -10,7 +10,7 @@ namespace u_navigator_backend.API.Controllers
 {
     [Route("api/community")]
     [ApiController]
-    [Authorize]
+    //[Authorize]
     public class CommunityPostController : ControllerBase
     {
         private readonly ICommunityPostService _postService;

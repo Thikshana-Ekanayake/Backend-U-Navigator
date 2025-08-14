@@ -14,10 +14,8 @@ namespace u_navigator_backend.Infrastructure
     {
         private readonly IMongoDatabase _userDb;
         private readonly IMongoDatabase _postDb;
-        private readonly IMongoDatabase _universitiesDb;
         private readonly IMongoDatabase _degreeDataDb;
-        private readonly IMongoDatabase _facultiesDb;
-        private readonly IMongoDatabase _degreeDb;
+
 
 
         public MongoDBContext(IOptions<MongoDBSettings> settings)
@@ -26,9 +24,6 @@ namespace u_navigator_backend.Infrastructure
             _userDb = client.GetDatabase(settings.Value.UserDatabaseName);
             _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
             _degreeDataDb = client.GetDatabase(settings.Value.DegreeDataDatabaseName);
-            _universitiesDb = client.GetDatabase(settings.Value.UniversitiesDatabaseName);
-            _facultiesDb = client.GetDatabase(settings.Value.FacultiesDatabaseName);
-            _degreeDb = client.GetDatabase(settings.Value.DegreesDatabaseName);
         }
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
