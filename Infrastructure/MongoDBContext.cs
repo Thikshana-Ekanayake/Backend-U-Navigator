@@ -15,6 +15,7 @@ namespace u_navigator_backend.Infrastructure
         private readonly IMongoDatabase _userDb;
         private readonly IMongoDatabase _postDb;
         private readonly IMongoDatabase _universitiesDb;
+        private readonly IMongoDatabase _degreeDataDb;
         private readonly IMongoDatabase _facultiesDb;
         private readonly IMongoDatabase _degreeDb;
 
@@ -24,6 +25,7 @@ namespace u_navigator_backend.Infrastructure
             var client = new MongoClient(settings.Value.ConnectionString);
             _userDb = client.GetDatabase(settings.Value.UserDatabaseName);
             _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
+            _degreeDataDb = client.GetDatabase(settings.Value.DegreeDataDatabaseName);
             _universitiesDb = client.GetDatabase(settings.Value.UniversitiesDatabaseName);
             _facultiesDb = client.GetDatabase(settings.Value.FacultiesDatabaseName);
             _degreeDb = client.GetDatabase(settings.Value.DegreesDatabaseName);
@@ -35,8 +37,8 @@ namespace u_navigator_backend.Infrastructure
 
         public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
 
-        public IMongoCollection<University> Universities => _universitiesDb.GetCollection<University>("Universities");
-        public IMongoCollection<Faculty>? Faculties => _facultiesDb.GetCollection<Faculty>("Faculties");
-        public IMongoCollection<Degree> Degrees => _degreeDb.GetCollection<Degree>("Degrees");
+        public IMongoCollection<University> Universities => _degreeDataDb.GetCollection<University>("Universities");
+        public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");
+        public IMongoCollection<Degree> Degrees => _degreeDataDb.GetCollection<Degree>("Degrees");
     }
 }

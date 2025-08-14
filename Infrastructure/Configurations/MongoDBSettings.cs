@@ -10,5 +10,6 @@
         public string UniversitiesDatabaseName { get; set; } = string.Empty;
         public string FacultiesDatabaseName { get; set; } = string.Empty;
         public string DegreesDatabaseName { get; set; } = string.Empty;
+        public string DegreeDataDatabaseName { get; set; } = string.Empty; // Added for DegreeData
     }
 }
