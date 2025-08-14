@@ -1,6 +1,8 @@
 ﻿using System.Formats.Asn1;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using u_navigator_backend.Domain.Models.Degree;
+using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Posts;
 using u_navigator_backend.Domain.Models.University;
 using u_navigator_backend.Domain.Models.User;
@@ -13,6 +15,8 @@ namespace u_navigator_backend.Infrastructure
         private readonly IMongoDatabase _userDb;
         private readonly IMongoDatabase _postDb;
         private readonly IMongoDatabase _universitiesDb;
+        private readonly IMongoDatabase _facultiesDb;
+        private readonly IMongoDatabase _degreeDb;
 
 
         public MongoDBContext(IOptions<MongoDBSettings> settings)
@@ -21,6 +25,8 @@ namespace u_navigator_backend.Infrastructure
             _userDb = client.GetDatabase(settings.Value.UserDatabaseName);
             _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
             _universitiesDb = client.GetDatabase(settings.Value.UniversitiesDatabaseName);
+            _facultiesDb = client.GetDatabase(settings.Value.FacultiesDatabaseName);
+            _degreeDb = client.GetDatabase(settings.Value.DegreesDatabaseName);
         }
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
@@ -28,7 +34,9 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<Consultant> Consultants => _userDb.GetCollection<Consultant>("Users_Consultants");
 
         public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
-        
+
         public IMongoCollection<University> Universities => _universitiesDb.GetCollection<University>("Universities");
+        public IMongoCollection<Faculty>? Faculties => _facultiesDb.GetCollection<Faculty>("Faculties");
+        public IMongoCollection<Degree> Degrees => _degreeDb.GetCollection<Degree>("Degrees");
     }
 }
