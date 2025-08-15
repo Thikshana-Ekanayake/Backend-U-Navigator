@@ -8,29 +8,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f8503331-69ad-4896-b755-737a8bd5ace6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/API/Controller/SubjectStreamController.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/BulkCreateSubjectStreamDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/BulkCreateSubjectStreamResultDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/CreateSubjectStreamDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/StreamBriefDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/SubjectBriefDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/SubjectStreamDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/UpdateSubjectStreamDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/SubjectStream/ISubjectStreamService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Services/SubjectStreamService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Models/SubjectStream/SubjectStream.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/SubjectStream/ISubjectStreamRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SubjectStream/SubjectStreamRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API/Controller/SubjectController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Controller/SubjectController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Subject/ISubjectService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Subject/ISubjectService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Services/SubjectService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/SubjectService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Subject/ISubjectRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Subject/ISubjectRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Subject/SubjectRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Subject/SubjectRepository.cs" afterDir="false" />
-    </list>
+    <list default="true" id="f8503331-69ad-4896-b755-737a8bd5ace6" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -118,7 +96,7 @@
       <workItem from="1755258996272" duration="6235000" />
       <workItem from="1755266600962" duration="9850000" />
       <workItem from="1755286661667" duration="7908000" />
-      <workItem from="1755295213585" duration="752000" />
+      <workItem from="1755295213585" duration="1173000" />
     </task>
     <task id="LOCAL-00001" summary="Subject CRUD">
       <option name="closed" value="true" />
@@ -136,7 +114,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755287377875</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Subject Padinated and Subject Stream entire CRUD with Paginated GET ALL, Additional APIs required for frontend filtering">
+      <option name="closed" value="true" />
+      <created>1755296317835</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1755296317836</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -159,7 +145,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Subject CRUD" />
     <MESSAGE value="Stream Entire CRUD" />
-    <option name="LAST_COMMIT_MESSAGE" value="Stream Entire CRUD" />
+    <MESSAGE value="Subject Padinated and Subject Stream entire CRUD with Paginated GET ALL, Additional APIs required for frontend filtering" />
+    <option name="LAST_COMMIT_MESSAGE" value="Subject Padinated and Subject Stream entire CRUD with Paginated GET ALL, Additional APIs required for frontend filtering" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
