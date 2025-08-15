@@ -8,6 +8,7 @@ using u_navigator_backend.Application.Interfaces.Auth;
 using u_navigator_backend.Application.Interfaces.Degree;
 using u_navigator_backend.Application.Interfaces.Faculty;
 using u_navigator_backend.Application.Interfaces.Posts;
+using u_navigator_backend.Application.Interfaces.Subject;
 using u_navigator_backend.Application.Interfaces.University;
 using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
@@ -18,9 +19,11 @@ using u_navigator_backend.Infrastructure.Repositories.Faculty;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Degree;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Faculty;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Subject;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.University;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Posts;
+using u_navigator_backend.Infrastructure.Repositories.Subject;
 using u_navigator_backend.Infrastructure.Repositories.University;
 using u_navigator_backend.Infrastructure.Repositories.User;
 
@@ -79,6 +82,9 @@ builder.Services.AddScoped<IFacultyService, FacultyService>();
 
 builder.Services.AddScoped<IDegreeRepository, DegreeRepository>();
 builder.Services.AddScoped<IDegreeService, DegreeService>();
+
+builder.Services.AddScoped<ISubjectRepository, SubjectRepository>();
+builder.Services.AddScoped<ISubjectService, SubjectService>();
 
 var app = builder.Build();
 

@@ -4,6 +4,7 @@ using MongoDB.Driver;
 using u_navigator_backend.Domain.Models.Degree;
 using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Posts;
+using u_navigator_backend.Domain.Models.Subject;
 using u_navigator_backend.Domain.Models.University;
 using u_navigator_backend.Domain.Models.User;
 using u_navigator_backend.Infrastructure.Configurations;
@@ -15,6 +16,8 @@ namespace u_navigator_backend.Infrastructure
         private readonly IMongoDatabase _userDb;
         private readonly IMongoDatabase _postDb;
         private readonly IMongoDatabase _degreeDataDb;
+        private readonly IMongoDatabase _resultDataDb;
+
 
 
 
@@ -24,6 +27,7 @@ namespace u_navigator_backend.Infrastructure
             _userDb = client.GetDatabase(settings.Value.UserDatabaseName);
             _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
             _degreeDataDb = client.GetDatabase(settings.Value.DegreeDataDatabaseName);
+            _resultDataDb = client.GetDatabase(settings.Value.ResultDataDatabaseName);
         }
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
@@ -35,5 +39,7 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<University> Universities => _degreeDataDb.GetCollection<University>("Universities");
         public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");
         public IMongoCollection<Degree> Degrees => _degreeDataDb.GetCollection<Degree>("Degrees");
+        
+        public IMongoCollection<Subject> Subjects =>  _resultDataDb.GetCollection<Subject>("Subjects");
     }
 }

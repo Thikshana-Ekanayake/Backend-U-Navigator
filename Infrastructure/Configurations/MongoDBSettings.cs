@@ -7,6 +7,7 @@
         public string UserDatabaseName { get; set; } = string.Empty;
         public string PostsDatabaseName { get; set; } = string.Empty;
         
-        public string DegreeDataDatabaseName { get; set; } = string.Empty; // Added for DegreeData
+        public string DegreeDataDatabaseName { get; set; } = string.Empty;
+        public string ResultDataDatabaseName { get; set; } = string.Empty;
     }
 }
