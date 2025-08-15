@@ -9,21 +9,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f8503331-69ad-4896-b755-737a8bd5ace6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/API/Controller/SubjectController.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Subject/CreateSubjectDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Subject/SubjectDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Subject/UpdateSubjectDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Subject/ISubjectService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Services/SubjectService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Models/Subject/Subject.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Subject/ISubjectRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Subject/SubjectRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/API/Controller/StreamsController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Stream/CreateStreamsDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Stream/StreamsDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/Stream/UpdateStreamsDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Stream/IStreamsService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Services/StreamsService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Models/Stream/Streams.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Stream/IStreamsRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Stream/StreamsRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/API/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API/appsettings.json" beforeDir="false" afterPath="$PROJECT_DIR$/API/appsettings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Configurations/MongoDBSettings.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Configurations/MongoDBSettings.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/u_navigator_backend.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/u_navigator_backend.csproj" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,7 +33,14 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Domain/Models/Stream/Streams.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/bb06f64c178142b0b2d10172f56d4911e8e928/4e/d4becf33/Stream.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -103,8 +107,18 @@
       <workItem from="1754892382007" duration="699000" />
       <workItem from="1754900117200" duration="860000" />
       <workItem from="1755258996272" duration="6235000" />
-      <workItem from="1755266600962" duration="1348000" />
+      <workItem from="1755266600962" duration="9850000" />
+      <workItem from="1755286661667" duration="681000" />
     </task>
+    <task id="LOCAL-00001" summary="Subject CRUD">
+      <option name="closed" value="true" />
+      <created>1755268990267</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1755268990267</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -125,6 +139,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Subject CRUD" />
+    <option name="LAST_COMMIT_MESSAGE" value="Subject CRUD" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
