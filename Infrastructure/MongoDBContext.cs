@@ -6,6 +6,7 @@ using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Posts;
 using u_navigator_backend.Domain.Models.Stream;
 using u_navigator_backend.Domain.Models.Subject;
+using u_navigator_backend.Domain.Models.SubjectStream;
 using u_navigator_backend.Domain.Models.University;
 using u_navigator_backend.Domain.Models.User;
 using u_navigator_backend.Infrastructure.Configurations;
@@ -43,5 +44,6 @@ namespace u_navigator_backend.Infrastructure
         
         public IMongoCollection<Subject> Subjects =>  _resultDataDb.GetCollection<Subject>("Subjects");
         public IMongoCollection<Streams> Streams =>  _resultDataDb.GetCollection<Streams>("Streams");
+        public IMongoCollection<SubjectStream> SubjectStreams =>  _resultDataDb.GetCollection<SubjectStream>("SubjectStreams");
     }
 }

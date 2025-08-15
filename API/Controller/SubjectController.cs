@@ -9,48 +9,64 @@ namespace u_navigator_backend.API.Controllers;
 public class SubjectController : ControllerBase
 {
     private readonly ISubjectService _service;
-    public SubjectController(ISubjectService service) => _service = service;
+
+    public SubjectController(ISubjectService service)
+    {
+        _service = service;
+    }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll() => 
-        Ok(await _service.GetAllAsync());
-
-    [HttpGet("{id:length(24)}")]
-    public async Task<IActionResult> GetById(string id)
+    public async Task<ActionResult<IReadOnlyList<SubjectDto>>> GetAll([FromQuery] int skip = 0,
+        [FromQuery] int limit = 100)
     {
-        var s = await _service.GetByIdAsync(id);
-        return s == null ? NotFound() : Ok(s);
+        var res = await _service.GetAllAsync(skip, limit);
+        return Ok(res);
     }
 
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] CreateSubjectDto dto)
+
+    [HttpGet("{id}")]
+    public async Task<ActionResult<SubjectDto>> GetById(string id)
     {
-        try
-        {
-            var created = await _service.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        var res = await _service.GetByIdAsync(id);
+        if (res is null) return NotFound();
+        return Ok(res);
     }
 
-    [HttpPut("{id:length(24)}")]
-    public async Task<IActionResult> Update(string id, [FromBody] UpdateSubjectDto dto)
+
+    [HttpGet("by-meta/{metaCode}")]
+    public async Task<ActionResult<SubjectDto>> GetByMeta(string metaCode)
     {
-        try
-        {
-            var ok = await _service.UpdateAsync(id, dto);
-            return ok ? NoContent() : NotFound();
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { message = ex.Message });
-        }
+        var res = await _service.GetByMetaCodeAsync(metaCode);
+        if (res is null) return NotFound();
+        return Ok(res);
     }
 
-    [HttpDelete("{id:length(24)}")]
-    public async Task<IActionResult> Delete(string id) =>
-        await _service.DeleteAsync(id) ? NoContent() : NotFound();
+  
+    public async Task<ActionResult<SubjectDto>> Create([FromBody] CreateSubjectDto dto)
+    {
+        if (dto is null) return BadRequest("Body is required.");
+
+        var created = await _service.CreateAsync(dto);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+    }
+
+ 
+    [HttpPut("{id}")]
+    public async Task<ActionResult<SubjectDto>> Update(string id, [FromBody] UpdateSubjectDto dto)
+    {
+        if (dto is null) return BadRequest("Body is required.");
+
+        var updated = await _service.UpdateAsync(id, dto);
+        if (updated is null) return NotFound();
+        return Ok(updated);
+    }
+
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(string id)
+    {
+        var ok = await _service.DeleteAsync(id);
+        if (!ok) return NotFound();
+        return NoContent();
+    }
 }

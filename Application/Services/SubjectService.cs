@@ -9,66 +9,107 @@ public class SubjectService : ISubjectService
 {
     private readonly ISubjectRepository _repo;
 
-    public SubjectService(ISubjectRepository repo)
-    {
-        _repo = repo ?? throw new ArgumentNullException(nameof(repo));
-    }
-
-    public async Task<List<SubjectDto>> GetAllAsync() =>
-        (await _repo.GetAllAsync()).Select(MapToDto).ToList();
-
-    public async Task<SubjectDto> GetByIdAsync(string id) =>
-        MapToDto(await _repo.GetByIdAsync(id));
-
-    public async Task<SubjectDto> CreateAsync(CreateSubjectDto dto)
-    {
-        if (dto == null) throw new ArgumentNullException(nameof(dto));
-        if (string.IsNullOrWhiteSpace(dto.Name)) throw new ArgumentException("name is required");
-        if (string.IsNullOrWhiteSpace(dto.MetaCode)) throw new ArgumentException("metaCode is required");
-        if (string.IsNullOrWhiteSpace(dto.SubjectType)) throw new ArgumentException("subjectType is required");
-
-        var entity = new Subject
+        public SubjectService(ISubjectRepository repo)
         {
-            Name = dto.Name.Trim(),
-            MetaCode = dto.MetaCode.Trim(),
-            SubjectType = dto.SubjectType.Trim(),
-            CreatedAt = DateTime.UtcNow,
-            UpdatedAt = DateTime.UtcNow
-        };
+            _repo = repo;
+        }
 
-        await _repo.AddAsync(entity);
-        return MapToDto(entity);
-    }
+        public async Task<SubjectDto> CreateAsync(CreateSubjectDto dto)
+        {
+            var now = DateTime.UtcNow;
 
-    public async Task<bool> UpdateAsync(string id, UpdateSubjectDto dto)
-    {
-        var entity = await _repo.GetByIdAsync(id);
-        if (entity == null) return false;
+            var meta = (dto.MetaCode ?? string.Empty).Trim();
+            var name = (dto.Name ?? string.Empty).Trim();
 
-        if (!string.IsNullOrWhiteSpace(dto.Name)) entity.Name = dto.Name.Trim();
-        if (!string.IsNullOrWhiteSpace(dto.MetaCode)) entity.MetaCode = dto.MetaCode.Trim();
-        if (!string.IsNullOrWhiteSpace(dto.SubjectType)) entity.SubjectType = dto.SubjectType.Trim();
-        entity.UpdatedAt = DateTime.UtcNow;
+            // Guard: unique MetaCode
+            if (await _repo.ExistsByMetaCodeAsync(meta))
+                throw new InvalidOperationException($"Subject with MetaCode '{meta}' already exists.");
 
-        await _repo.UpdateAsync(id, entity);
-        return true;
-    }
-
-    public async Task<bool> DeleteAsync(string id)
-    {
-        if (await _repo.GetByIdAsync(id) is null) return false;
-        await _repo.DeleteAsync(id);
-        return true;
-    }
-
-    private static SubjectDto MapToDto(Subject s) =>
-        s == null
-            ? null
-            : new SubjectDto
+            var entity = new Subject
             {
-                Id = s.Id,
-                Name = s.Name,
-                MetaCode = s.MetaCode,
-                SubjectType = s.SubjectType,
+                MetaCode = meta,
+                Name = name,
+                CreatedAt = now,
+                UpdatedAt = now
             };
+
+            var id = await _repo.CreateAsync(entity);
+
+            return new SubjectDto
+            {
+                Id = id,
+                MetaCode = entity.MetaCode,
+                Name = entity.Name
+            };
+        }
+
+        public async Task<SubjectDto?> GetByIdAsync(string id)
+        {
+            var e = await _repo.GetByIdAsync(id);
+            return e is null ? null : new SubjectDto
+            {
+                Id = e.Id,
+                MetaCode = e.MetaCode,
+                Name = e.Name
+            };
+        }
+
+        public async Task<SubjectDto?> GetByMetaCodeAsync(string metaCode)
+        {
+            var e = await _repo.GetByMetaCodeAsync((metaCode ?? string.Empty).Trim());
+            return e is null ? null : new SubjectDto
+            {
+                Id = e.Id,
+                MetaCode = e.MetaCode,
+                Name = e.Name
+            };
+        }
+
+        public async Task<IReadOnlyList<SubjectDto>> GetAllAsync(int skip = 0, int limit = 100)
+        {
+            // clamp to avoid huge page sizes accidentally
+            limit = Math.Clamp(limit, 1, 500);
+
+            var items = await _repo.GetAllAsync(skip, limit);
+            return items
+                .Select(e => new SubjectDto
+                {
+                    Id = e.Id,
+                    MetaCode = e.MetaCode,
+                    Name = e.Name
+                })
+                .ToList();
+        }
+
+        public async Task<SubjectDto?> UpdateAsync(string id, UpdateSubjectDto dto)
+        {
+            var existing = await _repo.GetByIdAsync(id);
+            if (existing is null) return null;
+
+            var newMeta = (dto.MetaCode ?? string.Empty).Trim();
+            var newName = (dto.Name ?? string.Empty).Trim();
+
+            // If MetaCode changes (ignoring case), ensure uniqueness
+            if (!string.Equals(existing.MetaCode, newMeta, StringComparison.OrdinalIgnoreCase))
+            {
+                if (await _repo.ExistsByMetaCodeAsync(newMeta))
+                    throw new InvalidOperationException($"Subject with MetaCode '{newMeta}' already exists.");
+            }
+
+            existing.MetaCode = newMeta;
+            existing.Name = newName;
+            existing.UpdatedAt = DateTime.UtcNow;
+
+            var ok = await _repo.UpdateAsync(existing);
+            if (!ok) return null;
+
+            return new SubjectDto
+            {
+                Id = existing.Id,
+                MetaCode = existing.MetaCode,
+                Name = existing.Name
+            };
+        }
+
+        public Task<bool> DeleteAsync(string id) => _repo.DeleteAsync(id);
 }

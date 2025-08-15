@@ -9,18 +9,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f8503331-69ad-4896-b755-737a8bd5ace6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/API/Controller/StreamsController.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Stream/CreateStreamsDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Stream/StreamsDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Stream/UpdateStreamsDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Interfaces/Stream/IStreamsService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Application/Services/StreamsService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Models/Stream/Streams.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Stream/IStreamsRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Stream/StreamsRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/API/Controller/SubjectStreamController.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/BulkCreateSubjectStreamDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/BulkCreateSubjectStreamResultDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/CreateSubjectStreamDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/StreamBriefDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/SubjectBriefDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/SubjectStreamDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/DTOs/SubjectStream/UpdateSubjectStreamDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Interfaces/SubjectStream/ISubjectStreamService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Application/Services/SubjectStreamService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Models/SubjectStream/SubjectStream.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/SubjectStream/ISubjectStreamRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Infrastructure/Repositories/SubjectStream/SubjectStreamRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/API/Controller/SubjectController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Controller/SubjectController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/API/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Subject/ISubjectService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Subject/ISubjectService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Services/SubjectService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/SubjectService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Subject/ISubjectRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interfaces/Subject/ISubjectRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Subject/SubjectRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Subject/SubjectRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -108,7 +117,8 @@
       <workItem from="1754900117200" duration="860000" />
       <workItem from="1755258996272" duration="6235000" />
       <workItem from="1755266600962" duration="9850000" />
-      <workItem from="1755286661667" duration="681000" />
+      <workItem from="1755286661667" duration="7908000" />
+      <workItem from="1755295213585" duration="752000" />
     </task>
     <task id="LOCAL-00001" summary="Subject CRUD">
       <option name="closed" value="true" />
@@ -118,7 +128,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755268990267</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Stream Entire CRUD">
+      <option name="closed" value="true" />
+      <created>1755287377874</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1755287377875</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -140,7 +158,8 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Subject CRUD" />
-    <option name="LAST_COMMIT_MESSAGE" value="Subject CRUD" />
+    <MESSAGE value="Stream Entire CRUD" />
+    <option name="LAST_COMMIT_MESSAGE" value="Stream Entire CRUD" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
