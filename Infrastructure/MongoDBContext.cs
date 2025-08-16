@@ -1,9 +1,11 @@
 ﻿using System.Formats.Asn1;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using u_navigator_backend.Domain.Models.Criteria;
 using u_navigator_backend.Domain.Models.Degree;
 using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Posts;
+using u_navigator_backend.Domain.Models.Result;
 using u_navigator_backend.Domain.Models.Stream;
 using u_navigator_backend.Domain.Models.Subject;
 using u_navigator_backend.Domain.Models.SubjectStream;
@@ -45,5 +47,7 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<Subject> Subjects =>  _resultDataDb.GetCollection<Subject>("Subjects");
         public IMongoCollection<Streams> Streams =>  _resultDataDb.GetCollection<Streams>("Streams");
         public IMongoCollection<SubjectStream> SubjectStreams =>  _resultDataDb.GetCollection<SubjectStream>("SubjectStreams");
+        public IMongoCollection<EResults> Results =>  _resultDataDb.GetCollection<EResults>("Results");
+        public IMongoCollection<Criteria> Criteria =>  _resultDataDb.GetCollection<Criteria>("Criteria");
     }
 }

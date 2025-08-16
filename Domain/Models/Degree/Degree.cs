@@ -7,18 +7,24 @@ public class Degree
 {
     [BsonId]
     [BsonRepresentation(BsonType.ObjectId)]
-    public string Id { get; set; }
+    public string Id { get; set; } = default!;
 
-    // FK → Faculty
-    [BsonRepresentation(BsonType.ObjectId)]
-    public string FacultyId { get; set; }
+    [BsonElement("faculty_id")]
+    public string FacultyId { get; set; } = default!;
 
-    public string Name { get; set; }        // e.g. “BSc Engineering”
-    public string UniCode { get; set; }     // ER: uni_code
-    public string Description { get; set; }
-    public string OlCriteriaDescription { get; set; }
-    public string AlCriteriaDescription { get; set; }
+    [BsonElement("name")]
+    public string Name { get; set; } = string.Empty;
 
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    // UNIQUE (case-insensitive)
+    [BsonElement("uni_code")]
+    public string UniCode { get; set; } = string.Empty;
+
+    [BsonElement("description")]
+    public string? Description { get; set; }
+
+    [BsonElement("created_at")]
+    public DateTime CreatedAt { get; set; }
+
+    [BsonElement("updated_at")]
+    public DateTime UpdatedAt { get; set; }
 }
