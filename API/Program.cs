@@ -5,6 +5,7 @@ using System.Security.Authentication;
 using System.Text;
 using u_navigator_backend.Application.Interfaces;
 using u_navigator_backend.Application.Interfaces.Auth;
+using u_navigator_backend.Application.Interfaces.Criteria;
 using u_navigator_backend.Application.Interfaces.Degree;
 using u_navigator_backend.Application.Interfaces.Faculty;
 using u_navigator_backend.Application.Interfaces.Posts;
@@ -17,8 +18,10 @@ using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Degree;
 using u_navigator_backend.Infrastructure.Repositories.Faculty;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Degree;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Faculty;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
@@ -103,6 +106,9 @@ builder.Services.AddScoped<ISubjectStreamService, SubjectStreamService>();
 
 builder.Services.AddScoped<IResultsRepository, ResultsRepository>();
 builder.Services.AddScoped<IResultsService, ResultsService>();
+
+builder.Services.AddScoped<ICriteriaRepository, CriteriaRepository>();
+builder.Services.AddScoped<ICriteriaService, CriteriaService>();
 
 var app = builder.Build();
 

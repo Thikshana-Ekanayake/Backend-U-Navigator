@@ -1,3 +1,4 @@
+using MongoDB.Bson;
 using MongoDB.Driver;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Degree;
 
@@ -6,25 +7,59 @@ namespace u_navigator_backend.Infrastructure.Repositories.Degree;
 public class DegreeRepository : IDegreeRepository
 {
     private readonly IMongoCollection<Domain.Models.Degree.Degree> _degrees;
-    private static readonly Collation _ci = new("en", strength: CollationStrength.Secondary);
+    private static readonly Collation Ci = new("en", strength: CollationStrength.Secondary);
 
     public DegreeRepository(MongoDBContext dbContext)
     {
         _degrees = dbContext.Degrees;
 
-        // Unique index on UniCode (case-insensitive)
-        var uniCodeKeys = Builders<Domain.Models.Degree.Degree>.IndexKeys.Ascending(x => x.UniCode);
-        _degrees.Indexes.CreateOne(new CreateIndexModel<Domain.Models.Degree.Degree>(
-            uniCodeKeys,
-            new CreateIndexOptions { Unique = true, Name = "ux_degree_unicode_ci", Collation = _ci }
-        ));
+        // Unique on UniCode (case-insensitive)
+        var uniCodeKeys = Builders<Domain.Models.Degree.Degree>.IndexKeys
+            .Ascending(x => x.UniCode);
 
-        // Useful index on Name (optional)
-        var nameKeys = Builders<Domain.Models.Degree.Degree>.IndexKeys.Ascending(x => x.Name);
-        _degrees.Indexes.CreateOne(new CreateIndexModel<Domain.Models.Degree.Degree>(
-            nameKeys,
-            new CreateIndexOptions { Name = "ix_degree_name_ci", Collation = _ci }
-        ));
+        _degrees.Indexes.CreateOne(
+            new CreateIndexModel<Domain.Models.Degree.Degree>(
+                uniCodeKeys,
+                new CreateIndexOptions
+                {
+                    Unique = true,
+                    Name = "ux_degree_uni_code_ci",
+                    Collation = Ci
+                }
+            )
+        );
+
+        // Unique on (FacultyId + Name) so one faculty cannot have two degrees with same name
+        var facultyNameKeys = Builders<Domain.Models.Degree.Degree>.IndexKeys
+            .Ascending(x => x.FacultyId)
+            .Ascending(x => x.Name);
+
+        _degrees.Indexes.CreateOne(
+            new CreateIndexModel<Domain.Models.Degree.Degree>(
+                facultyNameKeys,
+                new CreateIndexOptions
+                {
+                    Unique = true,
+                    Name = "ux_degree_faculty_name",
+                    Collation = Ci
+                }
+            )
+        );
+
+        // Non-unique helper index on Name
+        var nameKeys = Builders<Domain.Models.Degree.Degree>.IndexKeys
+            .Ascending(x => x.Name);
+
+        _degrees.Indexes.CreateOne(
+            new CreateIndexModel<Domain.Models.Degree.Degree>(
+                nameKeys,
+                new CreateIndexOptions
+                {
+                    Name = "ix_degree_name_ci",
+                    Collation = Ci
+                }
+            )
+        );
     }
 
     public async Task<Domain.Models.Degree.Degree> GetByIdAsync(string id)
@@ -48,7 +83,8 @@ public class DegreeRepository : IDegreeRepository
         return await _degrees.Find(filter).ToListAsync();
     }
 
-    public async Task AddAsync(Domain.Models.Degree.Degree degree) => await _degrees.InsertOneAsync(degree);
+    public async Task AddAsync(Domain.Models.Degree.Degree degree)
+        => await _degrees.InsertOneAsync(degree);
 
     public async Task UpdateAsync(string id, Domain.Models.Degree.Degree degree)
     {
@@ -62,18 +98,17 @@ public class DegreeRepository : IDegreeRepository
         await _degrees.DeleteOneAsync(filter);
     }
 
-    // ----  unicode helpers ----
     public async Task<Domain.Models.Degree.Degree?> GetByUniCodeAsync(string uniCode)
     {
         var filter = Builders<Domain.Models.Degree.Degree>.Filter.Eq(x => x.UniCode, uniCode);
-        var opts = new FindOptions { Collation = _ci };
+        var opts = new FindOptions { Collation = Ci };
         return await _degrees.Find(filter, opts).Limit(1).FirstOrDefaultAsync();
     }
 
     public async Task<string?> GetIdByUniCodeAsync(string uniCode)
     {
         var filter = Builders<Domain.Models.Degree.Degree>.Filter.Eq(x => x.UniCode, uniCode);
-        var opts = new FindOptions { Collation = _ci };
+        var opts = new FindOptions { Collation = Ci };
         return await _degrees.Find(filter, opts).Project(x => x.Id).Limit(1).FirstOrDefaultAsync();
     }
 
