@@ -7,6 +7,7 @@ using u_navigator_backend.Application.Interfaces;
 using u_navigator_backend.Application.Interfaces.Auth;
 using u_navigator_backend.Application.Interfaces.Criteria;
 using u_navigator_backend.Application.Interfaces.Degree;
+using u_navigator_backend.Application.Interfaces.District;
 using u_navigator_backend.Application.Interfaces.Faculty;
 using u_navigator_backend.Application.Interfaces.Posts;
 using u_navigator_backend.Application.Interfaces.Result;
@@ -20,9 +21,11 @@ using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Degree;
+using u_navigator_backend.Infrastructure.Repositories.District;
 using u_navigator_backend.Infrastructure.Repositories.Faculty;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Degree;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.District;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Faculty;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Result;
@@ -109,6 +112,9 @@ builder.Services.AddScoped<IResultsService, ResultsService>();
 
 builder.Services.AddScoped<ICriteriaRepository, CriteriaRepository>();
 builder.Services.AddScoped<ICriteriaService, CriteriaService>();
+
+builder.Services.AddScoped<IDistrictRepository, DistrictRepository>();
+builder.Services.AddScoped<IDistrictService, DistrictService>();
 
 var app = builder.Build();
 
