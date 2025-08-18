@@ -8,7 +8,7 @@
         public string Role { get; set; } = string.Empty;
 
         // Role-specific fields
-        // For Student
+        // For Undergraduate
         public string University { get; set; } = string.Empty;
         public string Degree { get; set; } = string.Empty;
 

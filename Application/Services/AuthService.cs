@@ -46,7 +46,7 @@ namespace u_navigator_backend.Application.Services
                     Degree = registerDto.Degree!
                 };
                 await _undergraduateRepository.AddUndergraduateAsync(undergraduate);
-                user.RoleDataId = undergraduate.Id; // Store reference to student data
+                user.RoleDataId = undergraduate.Id; // Store reference to Undergraduate data
             }
             else if (user.Role == "Consultant")
             {
