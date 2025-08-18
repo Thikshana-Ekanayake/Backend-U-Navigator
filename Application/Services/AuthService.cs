@@ -39,14 +39,14 @@ namespace u_navigator_backend.Application.Services
             // Store role-specific data and update user with RoleDataId
             if (user.Role == "Undergraduate")
             {
-                var student = new Undergraduate
+                var undergraduate = new Undergraduate
                 {
                     UserId = user.Id,
                     University = registerDto.University!,
                     Degree = registerDto.Degree!
                 };
-                await _undergraduateRepository.AddUndergraduateAsync(student);
-                user.RoleDataId = student.Id; // Store reference to student data
+                await _undergraduateRepository.AddUndergraduateAsync(undergraduate);
+                user.RoleDataId = undergraduate.Id; // Store reference to student data
             }
             else if (user.Role == "Consultant")
             {
