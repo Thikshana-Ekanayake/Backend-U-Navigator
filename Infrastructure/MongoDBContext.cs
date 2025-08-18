@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using u_navigator_backend.Domain.Models.Criteria;
 using u_navigator_backend.Domain.Models.Degree;
+using u_navigator_backend.Domain.Models.District;
 using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Posts;
 using u_navigator_backend.Domain.Models.Result;
@@ -43,6 +44,7 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<University> Universities => _degreeDataDb.GetCollection<University>("Universities");
         public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");
         public IMongoCollection<Degree> Degrees => _degreeDataDb.GetCollection<Degree>("Degrees");
+        public IMongoCollection<District> Districts => _degreeDataDb.GetCollection<District>("Districts");
         
         public IMongoCollection<Subject> Subjects =>  _resultDataDb.GetCollection<Subject>("Subjects");
         public IMongoCollection<Streams> Streams =>  _resultDataDb.GetCollection<Streams>("Streams");
