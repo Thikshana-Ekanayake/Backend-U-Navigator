@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using u_navigator_backend.Domain.Models;
+using u_navigator_backend.Domain.Models.User;
 
 namespace u_navigator_backend.Common.Helpers
 {

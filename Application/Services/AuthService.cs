@@ -1,9 +1,8 @@
-﻿using u_navigator_backend.Application.DTOs;
-using u_navigator_backend.Application.Interfaces;
-using u_navigator_backend.Domain.Models;
+﻿using u_navigator_backend.Application.DTOs.Auth;
+using u_navigator_backend.Application.Interfaces.Auth;
 using u_navigator_backend.Common.Helpers;
-using u_navigator_backend.Infrastructure.Repositories.Interfaces;
-using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Domain.Models.User;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 
 namespace u_navigator_backend.Application.Services
 {

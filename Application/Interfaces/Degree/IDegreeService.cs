@@ -1,0 +1,14 @@
+using u_navigator_backend.Application.DTOs.Degree;
+
+namespace u_navigator_backend.Application.Interfaces.Degree;
+
+public interface IDegreeService
+{
+    Task<DegreeDto> CreateAsync(CreateDegreeDto dto);
+    Task<DegreeDto?> GetByIdAsync(string id);
+    Task<DegreeDto?> GetByUniCodeAsync(string uniCode);
+    Task<IReadOnlyList<DegreeDto>> GetAllAsync();
+    Task<IReadOnlyList<DegreeDto>> GetByFacultyAsync(string facultyId);
+    Task<DegreeDto?> UpdateAsync(string id, UpdateDegreeDto dto);
+    Task<bool> DeleteAsync(string id);
+}

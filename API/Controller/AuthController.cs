@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using u_navigator_backend.Application.DTOs;
-using u_navigator_backend.Application.Interfaces;
+using u_navigator_backend.Application.DTOs.Auth;
+using u_navigator_backend.Application.Interfaces.Auth;
 
 
 namespace u_navigator_backend.API.Controllers

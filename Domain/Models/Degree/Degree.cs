@@ -1,0 +1,30 @@
+using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+
+namespace u_navigator_backend.Domain.Models.Degree;
+
+public class Degree
+{
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string Id { get; set; } = default!;
+
+    [BsonElement("faculty_id")]
+    public string FacultyId { get; set; } = default!;
+
+    [BsonElement("name")]
+    public string Name { get; set; } = string.Empty;
+
+    // UNIQUE (case-insensitive)
+    [BsonElement("uni_code")]
+    public string UniCode { get; set; } = string.Empty;
+
+    [BsonElement("description")]
+    public string? Description { get; set; }
+
+    [BsonElement("created_at")]
+    public DateTime CreatedAt { get; set; }
+
+    [BsonElement("updated_at")]
+    public DateTime UpdatedAt { get; set; }
+}

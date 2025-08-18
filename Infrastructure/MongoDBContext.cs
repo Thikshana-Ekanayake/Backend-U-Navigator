@@ -1,22 +1,53 @@
-﻿using Microsoft.Extensions.Options;
+﻿using System.Formats.Asn1;
+using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using u_navigator_backend.Domain.Models.Criteria;
+using u_navigator_backend.Domain.Models.Degree;
+using u_navigator_backend.Domain.Models.Faculty;
+using u_navigator_backend.Domain.Models.Posts;
+using u_navigator_backend.Domain.Models.Result;
+using u_navigator_backend.Domain.Models.Stream;
+using u_navigator_backend.Domain.Models.Subject;
+using u_navigator_backend.Domain.Models.SubjectStream;
+using u_navigator_backend.Domain.Models.University;
+using u_navigator_backend.Domain.Models.User;
 using u_navigator_backend.Infrastructure.Configurations;
-using u_navigator_backend.Domain.Models;
 
 namespace u_navigator_backend.Infrastructure
 {
     public class MongoDBContext
     {
-        private readonly IMongoDatabase _database;
+        private readonly IMongoDatabase _userDb;
+        private readonly IMongoDatabase _postDb;
+        private readonly IMongoDatabase _degreeDataDb;
+        private readonly IMongoDatabase _resultDataDb;
+
+
+
 
         public MongoDBContext(IOptions<MongoDBSettings> settings)
         {
             var client = new MongoClient(settings.Value.ConnectionString);
-            _database = client.GetDatabase(settings.Value.DatabaseName);
+            _userDb = client.GetDatabase(settings.Value.UserDatabaseName);
+            _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
+            _degreeDataDb = client.GetDatabase(settings.Value.DegreeDataDatabaseName);
+            _resultDataDb = client.GetDatabase(settings.Value.ResultDataDatabaseName);
         }
 
-        public IMongoCollection<User> Users => _database.GetCollection<User>("Users");
-        public IMongoCollection<Student> Students => _database.GetCollection<Student>("Users_Studnets");
-        public IMongoCollection<Consultant> Consultants => _database.GetCollection<Consultant>("Users_Consultants");
+        public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
+        public IMongoCollection<Student> Students => _userDb.GetCollection<Student>("Users_Studnets");
+        public IMongoCollection<Consultant> Consultants => _userDb.GetCollection<Consultant>("Users_Consultants");
+
+        public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
+
+        public IMongoCollection<University> Universities => _degreeDataDb.GetCollection<University>("Universities");
+        public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");
+        public IMongoCollection<Degree> Degrees => _degreeDataDb.GetCollection<Degree>("Degrees");
+        
+        public IMongoCollection<Subject> Subjects =>  _resultDataDb.GetCollection<Subject>("Subjects");
+        public IMongoCollection<Streams> Streams =>  _resultDataDb.GetCollection<Streams>("Streams");
+        public IMongoCollection<SubjectStream> SubjectStreams =>  _resultDataDb.GetCollection<SubjectStream>("SubjectStreams");
+        public IMongoCollection<EResults> Results =>  _resultDataDb.GetCollection<EResults>("Results");
+        public IMongoCollection<Criteria> Criteria =>  _resultDataDb.GetCollection<Criteria>("Criteria");
     }
 }

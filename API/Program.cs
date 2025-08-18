@@ -1,14 +1,43 @@
-using MongoDB.Driver;
-using System.Security.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using u_navigator_backend.Infrastructure.Configurations;
-using u_navigator_backend.Infrastructure;
-using u_navigator_backend.Infrastructure.Repositories;
-using u_navigator_backend.Application.Interfaces;
-using u_navigator_backend.Application.Services;
+using MongoDB.Driver;
+using System.Security.Authentication;
 using System.Text;
-using u_navigator_backend.Infrastructure.Repositories.Interfaces;
+using u_navigator_backend.Application.Interfaces;
+using u_navigator_backend.Application.Interfaces.Auth;
+using u_navigator_backend.Application.Interfaces.Criteria;
+using u_navigator_backend.Application.Interfaces.Degree;
+using u_navigator_backend.Application.Interfaces.Faculty;
+using u_navigator_backend.Application.Interfaces.Posts;
+using u_navigator_backend.Application.Interfaces.Result;
+using u_navigator_backend.Application.Interfaces.Stream;
+using u_navigator_backend.Application.Interfaces.Subject;
+using u_navigator_backend.Application.Interfaces.SubjectStream;
+using u_navigator_backend.Application.Interfaces.University;
+using u_navigator_backend.Application.Services;
+using u_navigator_backend.Infrastructure;
+using u_navigator_backend.Infrastructure.Configurations;
+using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories.Criteria;
+using u_navigator_backend.Infrastructure.Repositories.Degree;
+using u_navigator_backend.Infrastructure.Repositories.Faculty;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Criteria;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Degree;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Faculty;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Result;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Stream;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Subject;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.SubjectStream;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.University;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
+using u_navigator_backend.Infrastructure.Repositories.Posts;
+using u_navigator_backend.Infrastructure.Repositories.Result;
+using u_navigator_backend.Infrastructure.Repositories.Stream;
+using u_navigator_backend.Infrastructure.Repositories.Subject;
+using u_navigator_backend.Infrastructure.Repositories.SubjectStream;
+using u_navigator_backend.Infrastructure.Repositories.University;
+using u_navigator_backend.Infrastructure.Repositories.User;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -49,9 +78,37 @@ builder.Services.AddSingleton<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IStudentRepository, StudentRepository>();
 builder.Services.AddSingleton<IConsultantRepository, ConsultantRepository>();
 
+
+builder.Services.AddScoped<ICommunityPostRepository, CommunityPostRepository>();
+
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<ICommunityPostService, CommunityPostService>();
 
+builder.Services.AddScoped<IUniversityRepository, UniversityRepository>();
+builder.Services.AddScoped<IUniversityService, UniversityService>();
+
+builder.Services.AddScoped<IFacultyRepository, FacultyRepository>();
+builder.Services.AddScoped<IFacultyService, FacultyService>();
+
+builder.Services.AddScoped<IDegreeRepository, DegreeRepository>();
+builder.Services.AddScoped<IDegreeService, DegreeService>();
+
+builder.Services.AddScoped<ISubjectRepository, SubjectRepository>();
+builder.Services.AddScoped<ISubjectService, SubjectService>();
+
+builder.Services.AddScoped<IStreamsRepository, StreamsRepository>();
+builder.Services.AddScoped<IStreamsService, StreamsService>();
+
+builder.Services.AddScoped<ISubjectStreamRepository, SubjectStreamRepository>();
+builder.Services.AddScoped<ISubjectStreamService, SubjectStreamService>();
+
+builder.Services.AddScoped<IResultsRepository, ResultsRepository>();
+builder.Services.AddScoped<IResultsService, ResultsService>();
+
+builder.Services.AddScoped<ICriteriaRepository, CriteriaRepository>();
+builder.Services.AddScoped<ICriteriaService, CriteriaService>();
 
 var app = builder.Build();
 

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using u_navigator_backend.Application.Interfaces;
+using u_navigator_backend.Application.Interfaces.Auth;
 
 namespace u_navigator_backend.API.Controllers
 {

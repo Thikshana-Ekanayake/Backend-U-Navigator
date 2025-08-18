@@ -1,7 +1,6 @@
 ﻿using u_navigator_backend.Domain.Models;
-using u_navigator_backend.Application.Interfaces;
-using u_navigator_backend.Infrastructure.Repositories.Interfaces;
-using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
+using u_navigator_backend.Application.Interfaces.Auth;
 
 namespace u_navigator_backend.Application.Services
 {
