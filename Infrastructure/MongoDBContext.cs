@@ -36,7 +36,7 @@ namespace u_navigator_backend.Infrastructure
         }
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
-        public IMongoCollection<Student> Students => _userDb.GetCollection<Student>("Users_Studnets");
+        public IMongoCollection<Undergraduate> Undergraduates => _userDb.GetCollection<Undergraduate>("Users_Undergraduates");
         public IMongoCollection<Consultant> Consultants => _userDb.GetCollection<Consultant>("Users_Consultants");
 
         public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");

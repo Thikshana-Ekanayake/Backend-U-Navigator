@@ -3,7 +3,7 @@ using MongoDB.Bson;
 
 namespace u_navigator_backend.Domain.Models.User
 {
-    public class Student
+    public class Undergraduate
     {
         [BsonId]
         [BsonRepresentation(BsonType.ObjectId)]

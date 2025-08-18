@@ -78,7 +78,7 @@ builder.Services.AddOpenApi();
 
 // Register dependencies
 builder.Services.AddSingleton<IUserRepository, UserRepository>();
-builder.Services.AddSingleton<IStudentRepository, StudentRepository>();
+builder.Services.AddSingleton<IUndergraduateRepository, UndergraduateRepository>();
 builder.Services.AddSingleton<IConsultantRepository, ConsultantRepository>();
 
 

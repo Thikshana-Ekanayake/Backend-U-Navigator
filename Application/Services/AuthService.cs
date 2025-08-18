@@ -9,14 +9,14 @@ namespace u_navigator_backend.Application.Services
     public class AuthService : IAuthService
     {
         private readonly IUserRepository _userRepository;
-        private readonly IStudentRepository _studentRepository;
+        private readonly IUndergraduateRepository _undergraduateRepository;
         private readonly IConsultantRepository _consultantRepository;
         private readonly IConfiguration _configuration;
 
-        public AuthService(IUserRepository userRepository, IStudentRepository studentRepository, IConsultantRepository consultantRepository, IConfiguration configuration)
+        public AuthService(IUserRepository userRepository, IUndergraduateRepository undergraduateRepository, IConsultantRepository consultantRepository, IConfiguration configuration)
         {
             _userRepository = userRepository;
-            _studentRepository = studentRepository;
+            _undergraduateRepository = undergraduateRepository;
             _consultantRepository = consultantRepository;
             _configuration = configuration;
         }
@@ -37,15 +37,15 @@ namespace u_navigator_backend.Application.Services
             await _userRepository.AddUserAsync(user);
 
             // Store role-specific data and update user with RoleDataId
-            if (user.Role == "Student")
+            if (user.Role == "Undergraduate")
             {
-                var student = new Student
+                var student = new Undergraduate
                 {
                     UserId = user.Id,
                     University = registerDto.University!,
                     Degree = registerDto.Degree!
                 };
-                await _studentRepository.AddStudentAsync(student);
+                await _undergraduateRepository.AddUndergraduateAsync(student);
                 user.RoleDataId = student.Id; // Store reference to student data
             }
             else if (user.Role == "Consultant")
