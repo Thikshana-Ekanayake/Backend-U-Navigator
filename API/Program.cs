@@ -41,7 +41,6 @@ using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Posts;
 using u_navigator_backend.Infrastructure.Repositories.Result;
 using u_navigator_backend.Infrastructure.Repositories.Stream;
-using u_navigator_backend.Infrastructure.Repositories.Student;
 using u_navigator_backend.Infrastructure.Repositories.Subject;
 using u_navigator_backend.Infrastructure.Repositories.SubjectStream;
 using u_navigator_backend.Infrastructure.Repositories.University;
@@ -86,6 +85,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IUserRepository, UserRepository>();
 builder.Services.AddSingleton<IUserGeneralRepository, UserGeneralRepository>();
 builder.Services.AddSingleton<IUndergraduateRepository, UndergraduateRepository>();
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 builder.Services.AddSingleton<IConsultantRepository, ConsultantRepository>();
 
 
@@ -122,9 +122,6 @@ builder.Services.AddScoped<ICriteriaService, CriteriaService>();
 
 builder.Services.AddScoped<IDistrictRepository, DistrictRepository>();
 builder.Services.AddScoped<IDistrictService, DistrictService>();
-
-builder.Services.AddScoped<IStudentRepository, StudentRepository>();
-builder.Services.AddScoped<IStudentService, StudentService>();
 
 builder.Services.AddScoped<IZScoreRepository, ZScoreRepository>();
 builder.Services.AddScoped<IZScoreService, ZScoreService>();
