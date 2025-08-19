@@ -12,13 +12,17 @@ using u_navigator_backend.Application.Interfaces.Faculty;
 using u_navigator_backend.Application.Interfaces.Posts;
 using u_navigator_backend.Application.Interfaces.Result;
 using u_navigator_backend.Application.Interfaces.Stream;
+using u_navigator_backend.Application.Interfaces.Student;
 using u_navigator_backend.Application.Interfaces.Subject;
 using u_navigator_backend.Application.Interfaces.SubjectStream;
 using u_navigator_backend.Application.Interfaces.University;
+using u_navigator_backend.Application.Interfaces.ZScore;
 using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.Student;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Degree;
 using u_navigator_backend.Infrastructure.Repositories.District;
@@ -37,10 +41,12 @@ using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Posts;
 using u_navigator_backend.Infrastructure.Repositories.Result;
 using u_navigator_backend.Infrastructure.Repositories.Stream;
+using u_navigator_backend.Infrastructure.Repositories.Student;
 using u_navigator_backend.Infrastructure.Repositories.Subject;
 using u_navigator_backend.Infrastructure.Repositories.SubjectStream;
 using u_navigator_backend.Infrastructure.Repositories.University;
 using u_navigator_backend.Infrastructure.Repositories.User;
+using u_navigator_backend.Infrastructure.Repositories.ZScore;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -115,6 +121,13 @@ builder.Services.AddScoped<ICriteriaService, CriteriaService>();
 
 builder.Services.AddScoped<IDistrictRepository, DistrictRepository>();
 builder.Services.AddScoped<IDistrictService, DistrictService>();
+
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+builder.Services.AddScoped<IStudentService, StudentService>();
+
+builder.Services.AddScoped<IZScoreRepository, ZScoreRepository>();
+builder.Services.AddScoped<IZScoreService, ZScoreService>();
+
 
 var app = builder.Build();
 

@@ -12,6 +12,7 @@ using u_navigator_backend.Domain.Models.Subject;
 using u_navigator_backend.Domain.Models.SubjectStream;
 using u_navigator_backend.Domain.Models.University;
 using u_navigator_backend.Domain.Models.User;
+using u_navigator_backend.Domain.Models.ZScore;
 using u_navigator_backend.Infrastructure.Configurations;
 
 namespace u_navigator_backend.Infrastructure
@@ -38,6 +39,7 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
         public IMongoCollection<Undergraduate> Undergraduates => _userDb.GetCollection<Undergraduate>("Users_Undergraduates");
         public IMongoCollection<Consultant> Consultants => _userDb.GetCollection<Consultant>("Users_Consultants");
+        public IMongoCollection<Student> Students => _userDb.GetCollection<Student>("Users_Students");
 
         public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
 
@@ -51,5 +53,6 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<SubjectStream> SubjectStreams =>  _resultDataDb.GetCollection<SubjectStream>("SubjectStreams");
         public IMongoCollection<EResults> Results =>  _resultDataDb.GetCollection<EResults>("Results");
         public IMongoCollection<Criteria> Criteria =>  _resultDataDb.GetCollection<Criteria>("Criteria");
+        public IMongoCollection<ZScore> ZScores =>  _resultDataDb.GetCollection<ZScore>("ZScores");
     }
 }

@@ -30,8 +30,7 @@ public class DistrictController : ControllerBase
         var res = await _service.BulkCreateAsync(items ?? new List<CreateDistrictDto>());
         return Ok(res);
     }
-
-
+    
     // GET: /api/districts/{id}
     [HttpGet("{id}")]
     public async Task<ActionResult<DistrictDto>> GetById(string id)
