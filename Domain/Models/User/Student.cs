@@ -21,9 +21,9 @@ public class Student
     [BsonElement("district_id")]
     public string DistrictId { get; set; } = string.Empty;
 
-    [BsonElement("created_at")]
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    //[BsonElement("created_at")]
+    //public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    [BsonElement("updated_at")]
-    public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    //[BsonElement("updated_at")]
+    //public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 }

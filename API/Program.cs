@@ -21,7 +21,6 @@ using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
-using u_navigator_backend.Infrastructure.Repositories._Interfaces.Student;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;

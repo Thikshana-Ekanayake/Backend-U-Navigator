@@ -20,6 +20,7 @@
         // For Undergraduate
         public string University { get; set; } = string.Empty;
         public string Degree { get; set; } = string.Empty;
+        public string UniversityEmail { get; set; } = string.Empty;
 
         // For Consultant
         public string Expertise { get; set; } = string.Empty;
