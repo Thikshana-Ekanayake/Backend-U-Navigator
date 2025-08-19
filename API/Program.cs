@@ -22,6 +22,7 @@ using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.Student;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Degree;
@@ -84,6 +85,7 @@ builder.Services.AddOpenApi();
 
 // Register dependencies
 builder.Services.AddSingleton<IUserRepository, UserRepository>();
+builder.Services.AddSingleton<IUserGeneralRepository, UserGeneralRepository>();
 builder.Services.AddSingleton<IUndergraduateRepository, UndergraduateRepository>();
 builder.Services.AddSingleton<IConsultantRepository, ConsultantRepository>();
 

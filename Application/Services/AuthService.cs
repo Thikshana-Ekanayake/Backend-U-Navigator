@@ -2,6 +2,7 @@
 using u_navigator_backend.Application.Interfaces.Auth;
 using u_navigator_backend.Common.Helpers;
 using u_navigator_backend.Domain.Models.User;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 
 namespace u_navigator_backend.Application.Services
@@ -9,15 +10,19 @@ namespace u_navigator_backend.Application.Services
     public class AuthService : IAuthService
     {
         private readonly IUserRepository _userRepository;
+        private readonly IUserGeneralRepository _userGeneralRepository;
         private readonly IUndergraduateRepository _undergraduateRepository;
         private readonly IConsultantRepository _consultantRepository;
+        private readonly IStudentRepository _studentRepository;
         private readonly IConfiguration _configuration;
 
-        public AuthService(IUserRepository userRepository, IUndergraduateRepository undergraduateRepository, IConsultantRepository consultantRepository, IConfiguration configuration)
+        public AuthService(IUserRepository userRepository, IUserGeneralRepository userGeneralRepository, IUndergraduateRepository undergraduateRepository, IConsultantRepository consultantRepository, IStudentRepository studentRepository ,IConfiguration configuration)
         {
             _userRepository = userRepository;
+            _userGeneralRepository = userGeneralRepository;
             _undergraduateRepository = undergraduateRepository;
             _consultantRepository = consultantRepository;
+            _studentRepository = studentRepository;
             _configuration = configuration;
         }
 
@@ -36,6 +41,20 @@ namespace u_navigator_backend.Application.Services
 
             await _userRepository.AddUserAsync(user);
 
+            var usergeneral = new UserGeneral
+            {
+                UserId = user.Id,
+                FirstName = registerDto.FirstName,
+                LastName = registerDto.LastName,
+                ContactNumber = registerDto.ContactNumber,
+                DateOfBirth = registerDto.DateOfBirth,
+                NIC = registerDto.NIC,
+            };
+
+            await _userGeneralRepository.AddUserGeneralAsync(usergeneral);
+
+
+
             // Store role-specific data and update user with RoleDataId
             if (user.Role == "Undergraduate")
             {
@@ -43,7 +62,8 @@ namespace u_navigator_backend.Application.Services
                 {
                     UserId = user.Id,
                     University = registerDto.University!,
-                    Degree = registerDto.Degree!
+                    Degree = registerDto.Degree!,
+                    UniversityEmail = registerDto.UniversityEmail!
                 };
                 await _undergraduateRepository.AddUndergraduateAsync(undergraduate);
                 user.RoleDataId = undergraduate.Id; // Store reference to Undergraduate data
@@ -58,6 +78,18 @@ namespace u_navigator_backend.Application.Services
                 };
                 await _consultantRepository.AddConsultantAsync(consultant);
                 user.RoleDataId = consultant.Id; // Store reference to consultant data
+            }
+
+            else if (user.Role == "Student")
+            {
+               var student = new Student
+                {
+                    UserId = user.Id,
+                    StreamId = registerDto.StreamId!,
+                    DistrictId = registerDto.DistrictId!
+                };
+                await _studentRepository.AddStudentAsync(student);
+                user.RoleDataId = student.Id; // Store reference to student data
             }
 
             // Update user document with RoleDataId
