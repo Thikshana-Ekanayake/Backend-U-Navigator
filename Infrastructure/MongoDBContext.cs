@@ -8,6 +8,7 @@ using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Posts;
 using u_navigator_backend.Domain.Models.Result;
 using u_navigator_backend.Domain.Models.Stream;
+using u_navigator_backend.Domain.Models.StudentSubjectResult;
 using u_navigator_backend.Domain.Models.Subject;
 using u_navigator_backend.Domain.Models.SubjectStream;
 using u_navigator_backend.Domain.Models.University;
@@ -55,5 +56,6 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<EResults> Results =>  _resultDataDb.GetCollection<EResults>("Results");
         public IMongoCollection<Criteria> Criteria =>  _resultDataDb.GetCollection<Criteria>("Criteria");
         public IMongoCollection<ZScore> ZScores =>  _resultDataDb.GetCollection<ZScore>("ZScores");
+        public IMongoCollection<StudentSubjectResult> StudentSubjectResults =>  _resultDataDb.GetCollection<StudentSubjectResult>("StudentSubjectResults");
     }
 }

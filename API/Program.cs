@@ -12,6 +12,7 @@ using u_navigator_backend.Application.Interfaces.Faculty;
 using u_navigator_backend.Application.Interfaces.Posts;
 using u_navigator_backend.Application.Interfaces.Result;
 using u_navigator_backend.Application.Interfaces.Stream;
+using u_navigator_backend.Application.Interfaces.StudentSubjectResult;
 using u_navigator_backend.Application.Interfaces.Subject;
 using u_navigator_backend.Application.Interfaces.SubjectStream;
 using u_navigator_backend.Application.Interfaces.University;
@@ -20,6 +21,7 @@ using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.StudentSubjectResult;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;
@@ -40,6 +42,7 @@ using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Posts;
 using u_navigator_backend.Infrastructure.Repositories.Result;
 using u_navigator_backend.Infrastructure.Repositories.Stream;
+using u_navigator_backend.Infrastructure.Repositories.StudentSubjectResult;
 using u_navigator_backend.Infrastructure.Repositories.Subject;
 using u_navigator_backend.Infrastructure.Repositories.SubjectStream;
 using u_navigator_backend.Infrastructure.Repositories.University;
@@ -124,6 +127,9 @@ builder.Services.AddScoped<IDistrictService, DistrictService>();
 
 builder.Services.AddScoped<IZScoreRepository, ZScoreRepository>();
 builder.Services.AddScoped<IZScoreService, ZScoreService>();
+
+builder.Services.AddScoped<IStudentSubjectResultRepository, StudentSubjectResultRepository>();
+builder.Services.AddScoped<IStudentSubjectResultService, StudentSubjectResultService>();
 
 
 var app = builder.Build();
