@@ -21,7 +21,7 @@ using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
-using u_navigator_backend.Infrastructure.Repositories._Interfaces.Student;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;
 using u_navigator_backend.Infrastructure.Repositories.Degree;
@@ -41,7 +41,6 @@ using u_navigator_backend.Infrastructure.Repositories.Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories.Posts;
 using u_navigator_backend.Infrastructure.Repositories.Result;
 using u_navigator_backend.Infrastructure.Repositories.Stream;
-using u_navigator_backend.Infrastructure.Repositories.Student;
 using u_navigator_backend.Infrastructure.Repositories.Subject;
 using u_navigator_backend.Infrastructure.Repositories.SubjectStream;
 using u_navigator_backend.Infrastructure.Repositories.University;
@@ -84,7 +83,9 @@ builder.Services.AddOpenApi();
 
 // Register dependencies
 builder.Services.AddSingleton<IUserRepository, UserRepository>();
+builder.Services.AddSingleton<IUserGeneralRepository, UserGeneralRepository>();
 builder.Services.AddSingleton<IUndergraduateRepository, UndergraduateRepository>();
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 builder.Services.AddSingleton<IConsultantRepository, ConsultantRepository>();
 
 
@@ -121,9 +122,6 @@ builder.Services.AddScoped<ICriteriaService, CriteriaService>();
 
 builder.Services.AddScoped<IDistrictRepository, DistrictRepository>();
 builder.Services.AddScoped<IDistrictService, DistrictService>();
-
-builder.Services.AddScoped<IStudentRepository, StudentRepository>();
-builder.Services.AddScoped<IStudentService, StudentService>();
 
 builder.Services.AddScoped<IZScoreRepository, ZScoreRepository>();
 builder.Services.AddScoped<IZScoreService, ZScoreService>();

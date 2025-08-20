@@ -18,5 +18,8 @@ namespace u_navigator_backend.Domain.Models.User
 
         [BsonElement("degree")]
         public string Degree { get; set; } = string.Empty;
+
+        [BsonElement("universityEmail")]
+        public string UniversityEmail { get; set; } = string.Empty;
     }
 }
