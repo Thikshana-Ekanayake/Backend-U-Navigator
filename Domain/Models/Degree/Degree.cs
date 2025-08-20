@@ -21,10 +21,18 @@ public class Degree
 
     [BsonElement("description")]
     public string? Description { get; set; }
+    
+    [BsonElement("Ol_criteria_description")]
+    public string OlCriteriaDescription { get; set; }
+    
+    [BsonElement("Al_criteria_description")]
+    public string AlCriteriaDescription { get; set; }
 
     [BsonElement("created_at")]
     public DateTime CreatedAt { get; set; }
 
     [BsonElement("updated_at")]
     public DateTime UpdatedAt { get; set; }
+
+    
 }

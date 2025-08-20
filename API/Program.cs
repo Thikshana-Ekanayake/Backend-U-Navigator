@@ -12,7 +12,6 @@ using u_navigator_backend.Application.Interfaces.Faculty;
 using u_navigator_backend.Application.Interfaces.Posts;
 using u_navigator_backend.Application.Interfaces.Result;
 using u_navigator_backend.Application.Interfaces.Stream;
-using u_navigator_backend.Application.Interfaces.Student;
 using u_navigator_backend.Application.Interfaces.Subject;
 using u_navigator_backend.Application.Interfaces.SubjectStream;
 using u_navigator_backend.Application.Interfaces.University;
