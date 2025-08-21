@@ -1,10 +1,13 @@
 ﻿using System.Formats.Asn1;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using u_navigator_backend.Domain.Models.ConsultantQualification;
 using u_navigator_backend.Domain.Models.Criteria;
 using u_navigator_backend.Domain.Models.Degree;
 using u_navigator_backend.Domain.Models.District;
+using u_navigator_backend.Domain.Models.Engagement;
 using u_navigator_backend.Domain.Models.Faculty;
+using u_navigator_backend.Domain.Models.Interest;
 using u_navigator_backend.Domain.Models.Posts;
 using u_navigator_backend.Domain.Models.Result;
 using u_navigator_backend.Domain.Models.Stream;
@@ -42,6 +45,7 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<Undergraduate> Undergraduates => _userDb.GetCollection<Undergraduate>("Users_Undergraduates");
         public IMongoCollection<Consultant> Consultants => _userDb.GetCollection<Consultant>("Users_Consultants");
         public IMongoCollection<Student> Students => _userDb.GetCollection<Student>("Users_Students");
+        public IMongoCollection<ConsultantQualification> ConsultantQualifications => _userDb.GetCollection<ConsultantQualification>("Consultant_Qualification");
 
         public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
 
@@ -49,13 +53,15 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");
         public IMongoCollection<Degree> Degrees => _degreeDataDb.GetCollection<Degree>("Degrees");
         public IMongoCollection<District> Districts => _degreeDataDb.GetCollection<District>("Districts");
+        public IMongoCollection<Engagement> Engagements => _degreeDataDb.GetCollection<Engagement>("Engagements");
+        public IMongoCollection<Interest> Interests => _degreeDataDb.GetCollection<Interest>("Interests");
         
         public IMongoCollection<Subject> Subjects =>  _resultDataDb.GetCollection<Subject>("Subjects");
         public IMongoCollection<Streams> Streams =>  _resultDataDb.GetCollection<Streams>("Streams");
-        public IMongoCollection<SubjectStream> SubjectStreams =>  _resultDataDb.GetCollection<SubjectStream>("SubjectStreams");
+        public IMongoCollection<SubjectStream> SubjectStreams =>  _resultDataDb.GetCollection<SubjectStream>("Subject_Streams");
         public IMongoCollection<EResults> Results =>  _resultDataDb.GetCollection<EResults>("Results");
         public IMongoCollection<Criteria> Criteria =>  _resultDataDb.GetCollection<Criteria>("Criteria");
         public IMongoCollection<ZScore> ZScores =>  _resultDataDb.GetCollection<ZScore>("ZScores");
-        public IMongoCollection<StudentSubjectResult> StudentSubjectResults =>  _resultDataDb.GetCollection<StudentSubjectResult>("StudentSubjectResults");
+        public IMongoCollection<StudentSubjectResult> StudentSubjectResults =>  _resultDataDb.GetCollection<StudentSubjectResult>("Student_Subject_Results");
     }
 }
