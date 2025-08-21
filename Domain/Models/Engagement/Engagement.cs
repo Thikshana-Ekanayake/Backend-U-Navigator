@@ -8,10 +8,10 @@ public class Engagement
     [BsonId, BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = string.Empty;
 
-    [BsonElement("degree_id")]
+    [BsonElement("degree_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string DegreeId { get; set; } = string.Empty;
 
-    [BsonElement("undergraduate_id")]
+    [BsonElement("undergraduate_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string UndergraduateId { get; set; } = string.Empty;
 
     [BsonElement("created_at")]

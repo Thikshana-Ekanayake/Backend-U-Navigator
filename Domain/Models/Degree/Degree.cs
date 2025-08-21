@@ -9,7 +9,7 @@ public class Degree
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = default!;
 
-    [BsonElement("faculty_id")]
+    [BsonElement("faculty_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string FacultyId { get; set; } = default!;
 
     [BsonElement("name")]

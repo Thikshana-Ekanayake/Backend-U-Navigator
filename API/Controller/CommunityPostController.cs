@@ -8,46 +8,30 @@ using u_navigator_backend.Application.Interfaces.Posts;
 
 namespace u_navigator_backend.API.Controllers
 {
-    [Route("api/community")]
+    [Route("api/communityPost")]
     [ApiController]
     //[Authorize]
     public class CommunityPostController : ControllerBase
     {
-        private readonly ICommunityPostService _postService;
+        private readonly ICommunityPostService _service;
+        public CommunityPostController(ICommunityPostService service) => _service = service;
 
-        public CommunityPostController(ICommunityPostService postService)
-        {
-            _postService = postService;
-        }
-
-        // POST: /api/community
+        // CREATE (multipart/form-data). Image is optional and only validated if present.
         [HttpPost]
-        public async Task<IActionResult> CreatePost([FromBody] CreateCommunityPostDto dto)
+        [Consumes("multipart/form-data")]
+        [RequestFormLimits(MultipartBodyLengthLimit = 10_000_000)] // 10MB
+        public async Task<IActionResult> Create([FromForm] CreateCommunityPostForm form, CancellationToken ct)
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null) return Unauthorized(new { message = "Invalid token" });
-
-            await _postService.AddPostAsync(dto, userId);
-            return Ok(new { message = "Post created successfully" });
+            var created = await _service.CreateFromFileAsync(form, ct);
+            return CreatedAtAction(nameof(GetAll), null, created);
         }
 
-        // GET: /api/community/degree/{degreeId}
-        [HttpGet("degree/{degreeId}")]
-        public async Task<IActionResult> GetPostsByDegree(string degreeId)
-        {
-            var posts = await _postService.GetPostsByDegreeAsync(degreeId);
-            return Ok(posts);
-        }
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+            => Ok(await _service.GetAllAsync());
 
-        // GET: /api/community/user
-        [HttpGet("user")]
-        public async Task<IActionResult> GetUserPosts()
-        {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null) return Unauthorized(new { message = "Invalid token" });
-
-            var posts = await _postService.GetPostsByUserAsync(userId);
-            return Ok(posts);
-        }
+        [HttpGet("by-user/{userId}")]
+        public async Task<IActionResult> GetByUserId(string userId)
+            => Ok(await _service.GetByUserIdAsync(userId));
     }
 }

@@ -13,13 +13,13 @@ namespace u_navigator_backend.Domain.Models.User
         [BsonRepresentation(BsonType.ObjectId)]
         public string UserId { get; set; } = string.Empty; // Reference to User collection
 
-        [BsonElement("university_id")]
+        [BsonElement("university_id"),   BsonRepresentation(BsonType.ObjectId)]
         public string UniversityId { get; set; } = string.Empty;
         
-        [BsonElement("faculty_id")]
+        [BsonElement("faculty_id"),   BsonRepresentation(BsonType.ObjectId)]
         public string FacultyId { get; set; } = string.Empty;
 
-        [BsonElement("degree_id")]
+        [BsonElement("degree_id"),   BsonRepresentation(BsonType.ObjectId)]
         public string DegreeId { get; set; } = string.Empty;
 
         [BsonElement("universityEmail")]

@@ -27,6 +27,7 @@ namespace u_navigator_backend.Infrastructure
         private readonly IMongoDatabase _postDb;
         private readonly IMongoDatabase _degreeDataDb;
         private readonly IMongoDatabase _resultDataDb;
+        
 
 
 
@@ -38,6 +39,7 @@ namespace u_navigator_backend.Infrastructure
             _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
             _degreeDataDb = client.GetDatabase(settings.Value.DegreeDataDatabaseName);
             _resultDataDb = client.GetDatabase(settings.Value.ResultDataDatabaseName);
+           
         }
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
@@ -47,7 +49,7 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<Student> Students => _userDb.GetCollection<Student>("Users_Students");
         public IMongoCollection<ConsultantQualification> ConsultantQualifications => _userDb.GetCollection<ConsultantQualification>("Consultant_Qualification");
 
-        public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("CommunityPost");
+        public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("Community_Posts");
 
         public IMongoCollection<University> Universities => _degreeDataDb.GetCollection<University>("Universities");
         public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");

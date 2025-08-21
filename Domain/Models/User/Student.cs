@@ -10,15 +10,15 @@ public class Student
     public string Id { get; set; } = string.Empty;
 
     // FK to User collection
-    [BsonElement("user_id")]
+    [BsonElement("user_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string UserId { get; set; } = string.Empty;
 
     // FK to Stream collection
-    [BsonElement("stream_id")]
+    [BsonElement("stream_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string StreamId { get; set; } = string.Empty;
 
     // FK to District collection
-    [BsonElement("district_id")]
+    [BsonElement("district_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string DistrictId { get; set; } = string.Empty;
 
     //[BsonElement("created_at")]

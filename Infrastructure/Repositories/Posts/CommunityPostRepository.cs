@@ -11,21 +11,36 @@ namespace u_navigator_backend.Infrastructure.Repositories.Posts
         public CommunityPostRepository(MongoDBContext dbContext)
         {
             _communityPosts = dbContext.CommunityPosts;
+
+            _communityPosts.Indexes.CreateMany(new[]
+            {
+                new CreateIndexModel<CommunityPost>(
+                    Builders<CommunityPost>.IndexKeys.Descending(x => x.CreatedAt),
+                    new CreateIndexOptions { Name = "ix_created_at" }),
+                new CreateIndexModel<CommunityPost>(
+                    Builders<CommunityPost>.IndexKeys.Ascending(x => x.UserId).Descending(x => x.CreatedAt),
+                    new CreateIndexOptions { Name = "ix_user_created" }),
+                new CreateIndexModel<CommunityPost>(
+                    Builders<CommunityPost>.IndexKeys.Ascending(x => x.DegreeId).Descending(x => x.CreatedAt),
+                    new CreateIndexOptions { Name = "ix_degree_created" })
+            });
         }
 
-        public async Task AddPostAsync(CommunityPost post)
+        public async Task<string> CreateAsync(CommunityPost entity)
         {
-            await _communityPosts.InsertOneAsync(post);
+            entity.CreatedAt = DateTime.UtcNow;
+            entity.UpdatedAt = entity.CreatedAt;
+            await _communityPosts.InsertOneAsync(entity);
+            return entity.Id;
         }
 
-        public async Task<List<CommunityPost>> GetPostsByDegreeIdAsync(string degreeId)
-        {
-            return await _communityPosts.Find(p => p.DegreeId == degreeId).ToListAsync();
-        }
+        public async Task<List<CommunityPost>> GetAllAsync()
+            => await _communityPosts.Find(_ => true).SortByDescending(x => x.CreatedAt).ToListAsync();
 
-        public async Task<List<CommunityPost>> GetPostsByUserIdAsync(string userId)
-        {
-            return await _communityPosts.Find(p => p.UserId == userId).ToListAsync();
-        }
+        public async Task<List<CommunityPost>> GetByUserIdAsync(string userId)
+            => await _communityPosts.Find(x => x.UserId == userId).SortByDescending(x => x.CreatedAt).ToListAsync();
+
+        public async Task<CommunityPost?> GetByIdAsync(string id)
+            => await _communityPosts.Find(x => x.Id == id).FirstOrDefaultAsync();
     }
 }
