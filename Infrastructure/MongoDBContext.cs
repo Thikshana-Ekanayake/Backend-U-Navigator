@@ -1,6 +1,8 @@
 ﻿using System.Formats.Asn1;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using u_navigator_backend.Domain.Models.Comment;
+using u_navigator_backend.Domain.Models.ConsultantComment;
 using u_navigator_backend.Domain.Models.ConsultantQualification;
 using u_navigator_backend.Domain.Models.Criteria;
 using u_navigator_backend.Domain.Models.Degree;
@@ -9,6 +11,7 @@ using u_navigator_backend.Domain.Models.Engagement;
 using u_navigator_backend.Domain.Models.Faculty;
 using u_navigator_backend.Domain.Models.Interest;
 using u_navigator_backend.Domain.Models.Posts;
+using u_navigator_backend.Domain.Models.Reaction;
 using u_navigator_backend.Domain.Models.Result;
 using u_navigator_backend.Domain.Models.Stream;
 using u_navigator_backend.Domain.Models.StudentSubjectResult;
@@ -50,6 +53,9 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<ConsultantQualification> ConsultantQualifications => _userDb.GetCollection<ConsultantQualification>("Consultant_Qualification");
 
         public IMongoCollection<CommunityPost> CommunityPosts => _postDb.GetCollection<CommunityPost>("Community_Posts");
+        public IMongoCollection<Comment> Comments => _postDb.GetCollection<Comment>("Comments");
+        public IMongoCollection<Reaction> Reactions => _postDb.GetCollection<Reaction>("Reactions");
+        public IMongoCollection<ConsultantComment> ConsultantComments => _postDb.GetCollection<ConsultantComment>("ConsultantComments");
 
         public IMongoCollection<University> Universities => _degreeDataDb.GetCollection<University>("Universities");
         public IMongoCollection<Faculty>? Faculties => _degreeDataDb.GetCollection<Faculty>("Faculties");
