@@ -61,9 +61,11 @@ namespace u_navigator_backend.Application.Services
                 var undergraduate = new Undergraduate
                 {
                     UserId = user.Id,
-                    University = registerDto.University!,
-                    Degree = registerDto.Degree!,
+                    UniversityId = registerDto.UniversityId!,
+                    DegreeId = registerDto.DegreeId!,
+                    FacultyId = registerDto.FacultyId!,
                     UniversityEmail = registerDto.UniversityEmail!
+                    
                 };
                 await _undergraduateRepository.AddUndergraduateAsync(undergraduate);
                 user.RoleDataId = undergraduate.Id; // Store reference to Undergraduate data
@@ -73,8 +75,8 @@ namespace u_navigator_backend.Application.Services
                 var consultant = new Consultant
                 {
                     UserId = user.Id,
-                    Expertise = registerDto.Expertise!,
-                    YearsOfExperience = registerDto.YearsOfExperience
+                    ConsultantUniversityId = registerDto.ConsultantUniversityId!,
+                    ConsultantUniversityMail = registerDto.ConsultantUniversityMail!
                 };
                 await _consultantRepository.AddConsultantAsync(consultant);
                 user.RoleDataId = consultant.Id; // Store reference to consultant data

@@ -5,8 +5,9 @@
 
     public interface ICommunityPostRepository
     {
-        Task AddPostAsync(CommunityPost post);
-        Task<List<CommunityPost>> GetPostsByDegreeIdAsync(string degreeId);
-        Task<List<CommunityPost>> GetPostsByUserIdAsync(string userId);
+        Task<string> CreateAsync(CommunityPost entity);
+        Task<List<CommunityPost>> GetAllAsync();
+        Task<List<CommunityPost>> GetByUserIdAsync(string userId);
+        Task<CommunityPost?> GetByIdAsync(string id);
     }
 }

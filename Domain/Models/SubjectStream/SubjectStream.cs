@@ -9,10 +9,10 @@ public class SubjectStream
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = default!;
 
-    [BsonElement("subject_id")]
+    [BsonElement("subject_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string SubjectId { get; set; } = default!;
 
-    [BsonElement("stream_id")]
+    [BsonElement("stream_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string StreamId { get; set; } = default!;
 
     [BsonElement("created_at")]

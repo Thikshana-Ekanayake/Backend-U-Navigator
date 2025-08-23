@@ -9,11 +9,11 @@ public class Criteria
     [BsonRepresentation(BsonType.ObjectId)]
     public string Id { get; set; } = default!;
 
-    [BsonElement("degree_id")] public string DegreeId { get; set; } = default!;
+    [BsonElement("degree_id"),   BsonRepresentation(BsonType.ObjectId)] public string DegreeId { get; set; } = default!;
 
-    [BsonElement("subject_id")] public string SubjectId { get; set; } = default!;
+    [BsonElement("subject_id"),   BsonRepresentation(BsonType.ObjectId)] public string SubjectId { get; set; } = default!;
 
-    [BsonElement("result_id")] public string ResultId { get; set; } = default!;
+    [BsonElement("result_id"),   BsonRepresentation(BsonType.ObjectId)] public string ResultId { get; set; } = default!;
 
     [BsonElement("is_mandatory")] public bool IsMandatory { get; set; }
 

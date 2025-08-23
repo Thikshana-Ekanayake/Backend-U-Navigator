@@ -18,13 +18,14 @@
 
         // Role-specific fields
         // For Undergraduate
-        public string University { get; set; } = string.Empty;
-        public string Degree { get; set; } = string.Empty;
+        public string UniversityId { get; set; } = string.Empty;
+        public string DegreeId { get; set; } = string.Empty;
+        public string FacultyId { get; set; } = string.Empty;
         public string UniversityEmail { get; set; } = string.Empty;
 
         // For Consultant
-        public string Expertise { get; set; } = string.Empty;
-        public int YearsOfExperience { get; set; }
+        public string ConsultantUniversityId { get; set; } = string.Empty;
+        public string ConsultantUniversityMail { get; set; }= string.Empty;
 
         // For Student
         public string StreamId { get; set; } = string.Empty;

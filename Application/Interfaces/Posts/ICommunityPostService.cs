@@ -5,8 +5,8 @@ namespace u_navigator_backend.Application.Interfaces.Posts
 {
     public interface ICommunityPostService
     {
-        Task AddPostAsync(CreateCommunityPostDto dto, string userId);
-        Task<List<CommunityPost>> GetPostsByDegreeAsync(string degreeId);
-        Task<List<CommunityPost>> GetPostsByUserAsync(string userId);
+        Task<CommunityPostDto> CreateFromFileAsync(CreateCommunityPostForm form, CancellationToken ct = default);
+        Task<List<CommunityPostDto>> GetAllAsync();
+        Task<List<CommunityPostDto>> GetByUserIdAsync(string userId);
     }
 }

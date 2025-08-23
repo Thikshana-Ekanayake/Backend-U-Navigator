@@ -30,6 +30,8 @@ public class DegreeService : IDegreeService
             Name = (dto.Name ?? string.Empty).Trim(),
             UniCode = uni,
             Description = dto.Description,
+            OlCriteriaDescription = dto.OlCriteriaDescription,
+            AlCriteriaDescription = dto.AlCriteriaDescription,
             CreatedAt = now,
             UpdatedAt = now
         };
@@ -77,11 +79,14 @@ public class DegreeService : IDegreeService
         existing.Name = (dto.Name ?? string.Empty).Trim();
         existing.UniCode = newUni;
         existing.Description = dto.Description;
+        existing.OlCriteriaDescription = dto.OlCriteriaDescription;
+        existing.AlCriteriaDescription = dto.AlCriteriaDescription;
         existing.UpdatedAt = DateTime.UtcNow;
 
         await _repo.UpdateAsync(id, existing);
         return Map(existing);
     }
+    
 
     public Task<bool> DeleteAsync(string id)
         => WrapDeleteAsync(id);
@@ -100,6 +105,8 @@ public class DegreeService : IDegreeService
         FacultyId = e.FacultyId,
         Name = e.Name,
         UniCode = e.UniCode,
-        Description = e.Description
+        Description = e.Description,
+        OlCriteriaDescription = e.OlCriteriaDescription,
+        AlCriteriaDescription = e.AlCriteriaDescription,
     };
 }
