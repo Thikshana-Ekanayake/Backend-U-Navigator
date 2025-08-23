@@ -5,6 +5,7 @@ using u_navigator_backend.Application.DTOs;
 using u_navigator_backend.Application.DTOs.Posts;
 using u_navigator_backend.Application.Interfaces;
 using u_navigator_backend.Application.Interfaces.Posts;
+using u_navigator_backend.Infrastructure.Storage;
 
 namespace u_navigator_backend.API.Controllers
 {
@@ -24,6 +25,18 @@ namespace u_navigator_backend.API.Controllers
         {
             var created = await _service.CreateFromFileAsync(form, ct);
             return CreatedAtAction(nameof(GetAll), null, created);
+        }
+
+        // ✅ GET /api/communityPost/image/{id} -> streams the image from GridFS
+        [HttpGet("image/{id}")]
+        public async Task<IActionResult> GetImage(string id, [FromServices] IImageStore imageStore, CancellationToken ct)
+        {
+            var res = await imageStore.DownloadAsync(id, ct);
+            if (res is null) return NotFound();
+
+            // Browser cache hint (optional)
+            Response.Headers["Cache-Control"] = "public,max-age=86400";
+            return File(res.Value.Stream, res.Value.ContentType);
         }
 
         [HttpGet]

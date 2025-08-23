@@ -1,4 +1,5 @@
-﻿using MongoDB.Bson;
+﻿// CommunityPost.cs
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace u_navigator_backend.Domain.Models.Posts
@@ -8,25 +9,21 @@ namespace u_navigator_backend.Domain.Models.Posts
         [BsonId, BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; } = string.Empty;
 
-        [BsonElement("user_id"),   BsonRepresentation(BsonType.ObjectId)]
+        [BsonElement("user_id"), BsonRepresentation(BsonType.ObjectId)]
         public string UserId { get; set; } = string.Empty;
 
-        [BsonElement("degree_id"),   BsonRepresentation(BsonType.ObjectId)]
+        [BsonElement("degree_id"), BsonRepresentation(BsonType.ObjectId)]
         public string DegreeId { get; set; } = string.Empty;
 
         [BsonElement("caption")]
         public string Caption { get; set; } = string.Empty;
 
-        // "image" | "text" | "question" (free-form string from frontend)
         [BsonElement("post_type")]
         public string PostType { get; set; } = "text";
 
-        // Image metadata (optional)
-        [BsonElement("image_key")]
-        public string? ImageKey { get; set; }           // e.g., posts/{userId}/{ticks}_name.jpg
-
-        [BsonElement("image_url")]
-        public string? ImageUrl { get; set; }           // e.g., /uploads/posts/...
+        // ✅ New: store GridFS file id
+        [BsonElement("image_file_id"), BsonRepresentation(BsonType.ObjectId)]
+        public string? ImageFileId { get; set; }
 
         [BsonElement("image_content_type")]
         public string? ImageContentType { get; set; }

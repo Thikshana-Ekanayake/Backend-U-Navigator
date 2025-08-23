@@ -1,4 +1,4 @@
-﻿
+﻿// CommunityPostService.cs
 using u_navigator_backend.Application.DTOs.Posts;
 using u_navigator_backend.Application.Interfaces.Posts;
 using u_navigator_backend.Domain.Models.Posts;
@@ -15,19 +15,17 @@ namespace u_navigator_backend.Application.Services
         private const long MaxBytes = 10_000_000; // 10MB
 
         private readonly ICommunityPostRepository _repo;
-        private readonly IObjectStorage _storage;
+        private readonly IImageStore _imageStore;
 
-        public CommunityPostService(ICommunityPostRepository repo, IObjectStorage storage)
+        public CommunityPostService(ICommunityPostRepository repo, IImageStore imageStore)
         {
             _repo = repo;
-            _storage = storage;
+            _imageStore = imageStore;
         }
 
-        public async Task<CommunityPostDto> CreateFromFileAsync(CreateCommunityPostForm form,
-            CancellationToken ct = default)
+        public async Task<CommunityPostDto> CreateFromFileAsync(CreateCommunityPostForm form, CancellationToken ct = default)
         {
-            // If an image is provided, validate and save it; otherwise skip (post can be text/question)
-            string? imageKey = null, imageUrl = null, contentType = null;
+            string? fileId = null, contentType = null;
             long? size = null;
 
             if (form.Image is { Length: > 0 })
@@ -41,10 +39,8 @@ namespace u_navigator_backend.Application.Services
                 size = form.Image.Length;
 
                 var safeName = Path.GetFileName(form.Image.FileName);
-                var key = $"posts/{form.UserId}/{DateTime.UtcNow.Ticks}_{safeName}";
-                await _storage.PutAsync(form.Image.OpenReadStream(), key, contentType, ct);
-                imageKey = key;
-                imageUrl = _storage.GetPublicUrl(key);
+                await using var read = form.Image.OpenReadStream();
+                fileId = await _imageStore.UploadAsync(read, safeName, contentType, ct);
             }
 
             var entity = new CommunityPost
@@ -54,8 +50,7 @@ namespace u_navigator_backend.Application.Services
                 Caption = form.Caption,
                 PostType = form.PostType,
                 ActiveStatus = form.ActiveStatus,
-                ImageKey = imageKey,
-                ImageUrl = imageUrl,
+                ImageFileId = fileId,
                 ImageContentType = contentType,
                 ImageSize = size
             };
@@ -79,8 +74,8 @@ namespace u_navigator_backend.Application.Services
             DegreeId = p.DegreeId,
             Caption = p.Caption,
             PostType = p.PostType,
-            ImageKey = p.ImageKey,
-            ImageUrl = p.ImageUrl,
+            ImageFileId = p.ImageFileId,
+            ImageUrl = p.ImageFileId is null ? null : $"/api/communityPost/image/{p.ImageFileId}",
             ImageContentType = p.ImageContentType,
             ImageSize = p.ImageSize,
             ActiveStatus = p.ActiveStatus,

@@ -93,6 +93,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
 builder.Services.AddAuthorization();
 
+//GridFS Image Store
+builder.Services.AddSingleton<IImageStore, GridFsImageStore>();
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -162,11 +165,11 @@ builder.Services.AddScoped<IReactionService, ReactionService>();
 builder.Services.AddScoped<IConsultantCommentRepository, ConsultantCommentRepository>();
 builder.Services.AddScoped<IConsultantCommentService, ConsultantCommentService>();
 
-var uploadsRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
-Directory.CreateDirectory(uploadsRoot);
+//var uploadsRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
+//Directory.CreateDirectory(uploadsRoot);
 
-// DI for storage (local filesystem)
-builder.Services.AddSingleton<IObjectStorage>(_ => new FileSystemObjectStorage(uploadsRoot, "/uploads"));
+//// DI for storage (local filesystem)
+//builder.Services.AddSingleton<IObjectStorage>(_ => new FileSystemObjectStorage(uploadsRoot, "/uploads"));
 
 builder.Services.AddScoped<ICommunityPostRepository, CommunityPostRepository>();
 builder.Services.AddScoped<ICommunityPostService, CommunityPostService>();

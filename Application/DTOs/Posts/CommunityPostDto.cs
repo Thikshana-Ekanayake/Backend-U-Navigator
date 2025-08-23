@@ -1,4 +1,5 @@
-﻿namespace u_navigator_backend.Application.DTOs.Posts
+﻿// CommunityPostDto.cs
+namespace u_navigator_backend.Application.DTOs.Posts
 {
     public class CommunityPostDto
     {
@@ -8,8 +9,9 @@
         public string Caption { get; set; } = string.Empty;
         public string PostType { get; set; } = "text";
 
-        public string? ImageKey { get; set; }
-        public string? ImageUrl { get; set; }
+        // ✅ Replace ImageKey/ImageUrl with GridFS id + a GET URL your API serves
+        public string? ImageFileId { get; set; }
+        public string? ImageUrl { get; set; }           // e.g. /api/communityPost/image/{ImageFileId}
         public string? ImageContentType { get; set; }
         public long? ImageSize { get; set; }
 

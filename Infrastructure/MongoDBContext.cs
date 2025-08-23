@@ -1,6 +1,7 @@
 ﻿using System.Formats.Asn1;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using MongoDB.Driver.GridFS;
 using u_navigator_backend.Domain.Models.Comment;
 using u_navigator_backend.Domain.Models.ConsultantComment;
 using u_navigator_backend.Domain.Models.ConsultantQualification;
@@ -30,8 +31,8 @@ namespace u_navigator_backend.Infrastructure
         private readonly IMongoDatabase _postDb;
         private readonly IMongoDatabase _degreeDataDb;
         private readonly IMongoDatabase _resultDataDb;
-        
 
+        private readonly GridFSBucket _postImagesBucket;
 
 
 
@@ -42,8 +43,16 @@ namespace u_navigator_backend.Infrastructure
             _postDb = client.GetDatabase(settings.Value.PostsDatabaseName);
             _degreeDataDb = client.GetDatabase(settings.Value.DegreeDataDatabaseName);
             _resultDataDb = client.GetDatabase(settings.Value.ResultDataDatabaseName);
-           
+
+            _postImagesBucket = new GridFSBucket(_postDb, new GridFSBucketOptions
+            {
+                BucketName = "post_images", // collections: post_images.files / post_images.chunks
+                ChunkSizeBytes = 255 * 1024
+            });
+
         }
+
+        public IGridFSBucket PostImagesBucket => _postImagesBucket;
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
         public IMongoCollection<UserGeneral> UsersGeneral => _userDb.GetCollection<UserGeneral>("Users_General");
