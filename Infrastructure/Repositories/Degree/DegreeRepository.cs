@@ -40,7 +40,7 @@ public class DegreeRepository : IDegreeRepository
                 new CreateIndexOptions
                 {
                     Unique = true,
-                    Name = "ux_degree_faculty_name",
+                    Name = "ux_degree_faculty_name", // ← kept your existing name
                     Collation = Ci
                 }
             )
@@ -58,6 +58,19 @@ public class DegreeRepository : IDegreeRepository
                     Name = "ix_degree_name_ci",
                     Collation = Ci
                 }
+            )
+        );
+
+        // NEW: helper index for cursor pagination (FacultyId asc, CreatedAt desc, Id desc)
+        var facCreatedIdx = Builders<Domain.Models.Degree.Degree>.IndexKeys
+            .Ascending(x => x.FacultyId)
+            .Descending(x => x.CreatedAt)
+            .Descending(x => x.Id);
+
+        _degrees.Indexes.CreateOne(
+            new CreateIndexModel<Domain.Models.Degree.Degree>(
+                facCreatedIdx,
+                new CreateIndexOptions { Name = "ix_degree_facultyid_createdat_id" }
             )
         );
     }
@@ -117,5 +130,64 @@ public class DegreeRepository : IDegreeRepository
         var filter = Builders<Domain.Models.Degree.Degree>.Filter.Eq(x => x.UniCode, uniCode);
         var count = await _degrees.CountDocumentsAsync(filter, new CountOptions { Limit = 1 });
         return count > 0;
+    }
+
+    // NEW: Cursor-based pagination: order by CreatedAt desc, then Id desc (seek pagination)
+    public async Task<List<Domain.Models.Degree.Degree>> GetByFacultyIdsPagedAsync(
+        IEnumerable<string> facultyIds,
+        int limit,
+        DateTime? afterCreatedAt,
+        string? afterId)
+    {
+        var facList = (facultyIds ?? Array.Empty<string>())
+            .Where(x => !string.IsNullOrWhiteSpace(x))
+            .Distinct(StringComparer.Ordinal)
+            .ToList();
+
+        if (facList.Count == 0) return new List<Domain.Models.Degree.Degree>();
+        if (limit < 1) limit = 1;
+        if (limit > 200) limit = 200;
+
+        var builder = Builders<Domain.Models.Degree.Degree>.Filter;
+        var filter = builder.In(d => d.FacultyId, facList);
+
+        if (afterCreatedAt.HasValue && !string.IsNullOrEmpty(afterId))
+        {
+            var created = afterCreatedAt.Value;
+            var id = afterId;
+
+            // Sorting is DESC; "after" means older CreatedAt OR (same CreatedAt AND smaller Id)
+            var ltCreated = builder.Lt(d => d.CreatedAt, created);
+            var eqCreatedAndLtId = builder.And(
+                builder.Eq(d => d.CreatedAt, created),
+                builder.Lt(d => d.Id, id)
+            );
+
+            filter = builder.And(filter, builder.Or(ltCreated, eqCreatedAndLtId));
+        }
+
+        var sort = Builders<Domain.Models.Degree.Degree>.Sort
+            .Descending(d => d.CreatedAt)
+            .Descending(d => d.Id);
+
+        // Project only fields needed for the DTO / mapping
+        var projection = Builders<Domain.Models.Degree.Degree>.Projection
+            .Include(d => d.Id)
+            .Include(d => d.FacultyId)
+            .Include(d => d.Name)
+            .Include(d => d.UniCode)
+            .Include(d => d.Description)
+            .Include(d => d.ImageUrl)
+            .Include(d => d.OlCriteriaDescription)
+            .Include(d => d.AlCriteriaDescription)
+            .Include(d => d.CreatedAt)
+            .Include(d => d.UpdatedAt);
+
+        return await _degrees
+            .Find(filter)
+            .Sort(sort)
+            .Limit(limit)
+            .Project<Domain.Models.Degree.Degree>(projection)
+            .ToListAsync();
     }
 }

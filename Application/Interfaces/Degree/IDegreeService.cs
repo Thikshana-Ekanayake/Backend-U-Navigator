@@ -11,4 +11,8 @@ public interface IDegreeService
     Task<IReadOnlyList<DegreeDto>> GetByFacultyAsync(string facultyId);
     Task<DegreeDto?> UpdateAsync(string id, UpdateDegreeDto dto);
     Task<bool> DeleteAsync(string id);
+    
+    // Cursor-based pagination by university (tuple return; no extra DTO types)
+    Task<(IReadOnlyList<DegreeDto> Items, string? NextCursor)>
+        GetByUniversityPagedAsync(string universityId, int limit, string? cursor);
 }

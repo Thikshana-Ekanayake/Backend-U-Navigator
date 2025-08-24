@@ -36,6 +36,18 @@ public class FacultyRepository : IFacultyRepository
         return await _faculties.Find(f => list.Contains(f.Id)).ToListAsync();
     }
 
+    public async Task<List<string>> GetIdsByUniversityIdAsync(string universityId)
+    {
+        universityId = (universityId ?? string.Empty).Trim();
+        if (string.IsNullOrEmpty(universityId))
+            return new List<string>();
+
+        return await _faculties
+            .Find(f => f.UniversityId == universityId)
+            .Project(f => f.Id)
+            .ToListAsync();
+    }
+
     public async Task<List<Domain.Models.Faculty.Faculty>> GetByUniversityAsync(string universityId) =>
         await _faculties.Find(f => f.UniversityId == universityId).ToListAsync();
 

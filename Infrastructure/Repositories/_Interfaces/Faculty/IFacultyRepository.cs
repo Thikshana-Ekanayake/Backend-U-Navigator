@@ -10,4 +10,7 @@ public interface IFacultyRepository
     
     //  batch fetch for scalability when mapping large degree lists
     Task<List<Domain.Models.Faculty.Faculty>> GetByIdsAsync(IEnumerable<string> ids);
+    
+    // Get all Faculty IDs for a given University
+    Task<List<string>> GetIdsByUniversityIdAsync(string universityId);
 }

@@ -2,19 +2,22 @@ using Microsoft.AspNetCore.Mvc;
 using u_navigator_backend.Application.DTOs.University;
 using u_navigator_backend.Application.Interfaces.University;
 using u_navigator_backend.Domain.Models.University;
+using System.ComponentModel.DataAnnotations;
+using u_navigator_backend.Application.Interfaces.Degree;
 
 namespace u_navigator_backend.API.Controllers;
 
-
 [Route("api/university")]
 [ApiController]
-public class UniversityController: ControllerBase
-{ 
+public class UniversityController : ControllerBase
+{
     private readonly IUniversityService _service;
+    private readonly IDegreeService _degreeService;
 
-    public UniversityController(IUniversityService service)
+    public UniversityController(IUniversityService service, IDegreeService degreeService)
     {
         _service = service;
+        _degreeService = degreeService;
     }
 
     [HttpGet]
@@ -48,5 +51,27 @@ public class UniversityController: ControllerBase
     {
         await _service.DeleteAsync(id);
         return NoContent();
-    }  
+    }
+
+
+    // Cursor-paginated list of degrees that belong to the given university.
+    // Sort: CreatedAt desc, Id desc. Use 'nextCursor' to fetch the next page.
+    [HttpGet("{universityId}/degrees")]
+    [ProducesResponseType(typeof(object), 200)]
+    public async Task<ActionResult<object>> GetDegreesByUniversity(
+        string universityId,
+        [FromQuery, Range(1, 200)] int limit = 30,
+        [FromQuery] string? cursor = null)
+    {
+        if (string.IsNullOrWhiteSpace(universityId))
+            return BadRequest(new { error = "universityId is required." });
+
+        var (items, nextCursor) = await _degreeService.GetByUniversityPagedAsync(universityId, limit, cursor);
+
+        return Ok(new
+        {
+            items,
+            nextCursor
+        });
+    }
 }
