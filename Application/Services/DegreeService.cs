@@ -9,106 +9,136 @@ namespace u_navigator_backend.Application.Services;
 
 public class DegreeService : IDegreeService
 {
-    private readonly IDegreeRepository _repo;
+private readonly IDegreeRepository _degreeRepo;
+        private readonly IFacultyRepository _facultyRepo;
 
-    public DegreeService(IDegreeRepository repo)
-    {
-        _repo = repo;
-    }
-
-    public async Task<DegreeDto> CreateAsync(CreateDegreeDto dto)
-    {
-        var now = DateTime.UtcNow;
-        var uni = (dto.UniCode ?? string.Empty).Trim();
-
-        if (await _repo.ExistsByUniCodeAsync(uni))
-            throw new InvalidOperationException($"Degree with uni_code '{uni}' already exists.");
-
-        var entity = new Degree
+        public DegreeService(IDegreeRepository degreeRepo, IFacultyRepository facultyRepo)
         {
-            FacultyId = (dto.FacultyId ?? string.Empty).Trim(),
-            Name = (dto.Name ?? string.Empty).Trim(),
-            UniCode = uni,
-            Description = dto.Description,
-            OlCriteriaDescription = dto.OlCriteriaDescription,
-            AlCriteriaDescription = dto.AlCriteriaDescription,
-            ImageUrl = dto.ImageUrl,
-            CreatedAt = now,
-            UpdatedAt = now
-        };
-
-        await _repo.AddAsync(entity); // repository sets Id on insert (Mongo does)
-        return Map(entity);
-    }
-
-    public async Task<DegreeDto?> GetByIdAsync(string id)
-    {
-        var e = await _repo.GetByIdAsync(id);
-        return e is null ? null : Map(e);
-    }
-
-    public async Task<DegreeDto?> GetByUniCodeAsync(string uniCode)
-    {
-        var e = await _repo.GetByUniCodeAsync((uniCode ?? string.Empty).Trim());
-        return e is null ? null : Map(e);
-    }
-
-    public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
-    {
-        var list = await _repo.GetAllAsync();
-        return list.Select(Map).ToList();
-    }
-
-    public async Task<IReadOnlyList<DegreeDto>> GetByFacultyAsync(string facultyId)
-    {
-        var list = await _repo.GetByFacultyAsync((facultyId ?? string.Empty).Trim());
-        return list.Select(Map).ToList();
-    }
-
-    public async Task<DegreeDto?> UpdateAsync(string id, UpdateDegreeDto dto)
-    {
-        var existing = await _repo.GetByIdAsync(id);
-        if (existing is null) return null;
-
-        var newUni = (dto.UniCode ?? string.Empty).Trim();
-        if (!string.Equals(existing.UniCode, newUni, StringComparison.OrdinalIgnoreCase)
-            && await _repo.ExistsByUniCodeAsync(newUni))
-        {
-            throw new InvalidOperationException($"Degree with uni_code '{newUni}' already exists.");
+            _degreeRepo = degreeRepo;
+            _facultyRepo = facultyRepo;
         }
 
-        existing.Name = (dto.Name ?? string.Empty).Trim();
-        existing.UniCode = newUni;
-        existing.Description = dto.Description;
-        existing.OlCriteriaDescription = dto.OlCriteriaDescription;
-        existing.AlCriteriaDescription = dto.AlCriteriaDescription;
-        existing.UpdatedAt = DateTime.UtcNow;
+        public async Task<DegreeDto> CreateAsync(CreateDegreeDto dto)
+        {
+            var now = DateTime.UtcNow;
+            var uni = (dto.UniCode ?? string.Empty).Trim();
 
-        await _repo.UpdateAsync(id, existing);
-        return Map(existing);
-    }
-    
+            if (await _degreeRepo.ExistsByUniCodeAsync(uni))
+                throw new InvalidOperationException($"Degree with uni_code '{uni}' already exists.");
 
-    public Task<bool> DeleteAsync(string id)
-        => WrapDeleteAsync(id);
+            var entity = new Degree
+            {
+                FacultyId = (dto.FacultyId ?? string.Empty).Trim(),
+                Name = (dto.Name ?? string.Empty).Trim(),
+                UniCode = uni,
+                Description = dto.Description,
+                OlCriteriaDescription = dto.OlCriteriaDescription,
+                AlCriteriaDescription = dto.AlCriteriaDescription,
+                ImageUrl = dto.ImageUrl,
+                CreatedAt = now,
+                UpdatedAt = now
+            };
 
-    private async Task<bool> WrapDeleteAsync(string id)
-    {
-        // Mongo driver DeleteOneAsync returns count, but your repo returns Task (void). We added bool.
-        // If your repo signature is Task (void), replace with try/catch and return true on no-throw.
-        await _repo.DeleteAsync(id);
-        return true;
-    }
+            await _degreeRepo.AddAsync(entity);
 
-    private static DegreeDto Map(Degree e) => new DegreeDto
-    {
-        Id = e.Id,
-        FacultyId = e.FacultyId,
-        Name = e.Name,
-        UniCode = e.UniCode,
-        Description = e.Description,
-        ImageUrl = e.ImageUrl,
-        OlCriteriaDescription = e.OlCriteriaDescription,
-        AlCriteriaDescription = e.AlCriteriaDescription,
-    };
+            var fac = await _facultyRepo.GetByIdAsync(entity.FacultyId);
+            return MapToDto(entity, fac?.UniversityId);
+        }
+
+        public async Task<DegreeDto?> GetByIdAsync(string id)
+        {
+            var e = await _degreeRepo.GetByIdAsync(id);
+            if (e is null) return null;
+
+            var fac = await _facultyRepo.GetByIdAsync(e.FacultyId);
+            return MapToDto(e, fac?.UniversityId);
+        }
+
+        public async Task<DegreeDto?> GetByUniCodeAsync(string uniCode)
+        {
+            var e = await _degreeRepo.GetByUniCodeAsync((uniCode ?? string.Empty).Trim());
+            if (e is null) return null;
+
+            var fac = await _facultyRepo.GetByIdAsync(e.FacultyId);
+            return MapToDto(e, fac?.UniversityId);
+        }
+
+        public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
+        {
+            var degrees = await _degreeRepo.GetAllAsync();
+            if (degrees.Count == 0) return Array.Empty<DegreeDto>();
+
+            // batch prefetch faculties for scalability
+            var facultyIds = degrees.Select(d => d.FacultyId).Distinct().ToList();
+            var faculties = await _facultyRepo.GetByIdsAsync(facultyIds);
+            var facultyMap = faculties.ToDictionary(f => f.Id, f => f.UniversityId);
+
+            var result = new List<DegreeDto>(degrees.Count);
+            foreach (var d in degrees)
+            {
+                facultyMap.TryGetValue(d.FacultyId, out var uniId);
+                result.Add(MapToDto(d, uniId));
+            }
+            return result;
+        }
+
+        public async Task<IReadOnlyList<DegreeDto>> GetByFacultyAsync(string facultyId)
+        {
+            facultyId = (facultyId ?? string.Empty).Trim();
+            var degrees = await _degreeRepo.GetByFacultyAsync(facultyId);
+
+            // single fetch: all share the same faculty
+            var fac = await _facultyRepo.GetByIdAsync(facultyId);
+            var uniId = fac?.UniversityId;
+
+            var result = new List<DegreeDto>(degrees.Count);
+            foreach (var d in degrees)
+                result.Add(MapToDto(d, uniId));
+
+            return result;
+        }
+
+        public async Task<DegreeDto?> UpdateAsync(string id, UpdateDegreeDto dto)
+        {
+            var existing = await _degreeRepo.GetByIdAsync(id);
+            if (existing is null) return null;
+
+            var newUni = (dto.UniCode ?? string.Empty).Trim();
+            if (!string.Equals(existing.UniCode, newUni, StringComparison.OrdinalIgnoreCase)
+                && await _degreeRepo.ExistsByUniCodeAsync(newUni))
+                throw new InvalidOperationException($"Degree with uni_code '{newUni}' already exists.");
+
+            existing.Name = (dto.Name ?? string.Empty).Trim();
+            existing.UniCode = newUni;
+            existing.Description = dto.Description;
+            existing.OlCriteriaDescription = dto.OlCriteriaDescription;
+            existing.AlCriteriaDescription = dto.AlCriteriaDescription;
+            existing.UpdatedAt = DateTime.UtcNow;
+
+            await _degreeRepo.UpdateAsync(id, existing);
+
+            var fac = await _facultyRepo.GetByIdAsync(existing.FacultyId);
+            return MapToDto(existing, fac?.UniversityId);
+        }
+
+        public Task<bool> DeleteAsync(string id) => WrapDeleteAsync(id);
+
+        private async Task<bool> WrapDeleteAsync(string id)
+        {
+            await _degreeRepo.DeleteAsync(id);
+            return true;
+        }
+
+        private static DegreeDto MapToDto(Degree e, string? universityId) => new DegreeDto
+        {
+            Id = e.Id,
+            FacultyId = e.FacultyId,
+            UniversityId = universityId ?? string.Empty,
+            Name = e.Name,
+            UniCode = e.UniCode,
+            Description = e.Description,
+            ImageUrl = e.ImageUrl,
+            OlCriteriaDescription = e.OlCriteriaDescription,
+            AlCriteriaDescription = e.AlCriteriaDescription
+        };
 }

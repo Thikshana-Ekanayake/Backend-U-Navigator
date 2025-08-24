@@ -4,6 +4,7 @@ public class DegreeDto
 {
     public string Id { get; set; }
     public string FacultyId { get; set; }
+    public string UniversityId { get; set; }
     public string Name { get; set; }
     public string UniCode { get; set; }
     public string Description { get; set; }
