@@ -9,29 +9,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f8503331-69ad-4896-b755-737a8bd5ace6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Application/DTOs/Posts/CreateCommunityPostForm.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Storage/FileSystemObjectStorage.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Infrastructure/Storage/IObjectStorage.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API/Controller/CommunityPostController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Controller/CommunityPostController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/API/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/API/Program.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/DTOs/Posts/CreateCommunityPostDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/DTOs/Posts/CommunityPostDto.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Posts/ICommunityPostService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Posts/ICommunityPostService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Application/Services/CommunityPostService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/CommunityPostService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/ConsultantQualification/ConsultantQualification.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/ConsultantQualification/ConsultantQualification.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/Criteria/Criteria.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/Criteria/Criteria.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/Degree/Degree.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/Degree/Degree.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/Engagement/Engagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/Engagement/Engagement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/Interest/Interest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/Interest/Interest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/Posts/CommunityPost.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/Posts/CommunityPost.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/StudentSubjectResult/StudentSubjectResult.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/StudentSubjectResult/StudentSubjectResult.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/SubjectStream/SubjectStream.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/SubjectStream/SubjectStream.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/User/Consultant.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/User/Consultant.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/User/Student.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/User/Student.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Models/User/Undergraduate.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Models/User/Undergraduate.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/MongoDBContext.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Posts/CommunityPostRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Posts/CommunityPostRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/_Interfaces/Posts/ICommunityPostRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/_Interfaces/Posts/ICommunityPostRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -45,7 +23,12 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/Application/DTOs/Auth/AuthDTO.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/Controller/CommentController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/Controller/ConsultantQualificationController.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/Program.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/Program.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/Program.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/Program.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Domain/Models/Stream/Streams.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/bb06f64c178142b0b2d10172f56d4911e8e928/4e/d4becf33/Stream.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -132,7 +115,10 @@
       <workItem from="1755614576066" duration="24000" />
       <workItem from="1755722783814" duration="7980000" />
       <workItem from="1755746179492" duration="1819000" />
-      <workItem from="1755748470229" duration="3428000" />
+      <workItem from="1755748470229" duration="6199000" />
+      <workItem from="1755796531110" duration="1880000" />
+      <workItem from="1755966810067" duration="1605000" />
+      <workItem from="1756048257581" duration="937000" />
     </task>
     <task id="LOCAL-00001" summary="Subject CRUD">
       <option name="closed" value="true" />
@@ -230,7 +216,39 @@
       <option name="project" value="LOCAL" />
       <updated>1755746344286</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="community post with uploading images on local device and adding ObjectId representation to foreign keys">
+      <option name="closed" value="true" />
+      <created>1755752813242</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1755752813242</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Images of post">
+      <option name="closed" value="true" />
+      <created>1755754928189</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1755754928189</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Reaction and Consultant comment CRUDS">
+      <option name="closed" value="true" />
+      <created>1755798379382</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1755798379383</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Add image Url to degree">
+      <option name="closed" value="true" />
+      <created>1756049196187</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1756049196187</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -263,7 +281,11 @@
     <MESSAGE value="Add missing details to undergraduate and consultant entities" />
     <MESSAGE value="StudentSubbjectResult All APIs" />
     <MESSAGE value="Consultant Qualifications, Interest and Engagement APIS" />
-    <option name="LAST_COMMIT_MESSAGE" value="Consultant Qualifications, Interest and Engagement APIS" />
+    <MESSAGE value="community post with uploading images on local device and adding ObjectId representation to foreign keys" />
+    <MESSAGE value="Images of post" />
+    <MESSAGE value="Reaction and Consultant comment CRUDS" />
+    <MESSAGE value="Add image Url to degree" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add image Url to degree" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
