@@ -69,6 +69,18 @@ using u_navigator_backend.Infrastructure.Storage;
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("API/appsettings.json", optional: false, reloadOnChange: true);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Dev", policy =>
+        policy
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .SetIsOriginAllowed(_ => true)   // allow all origins in DEV
+                                             // .AllowCredentials()           // only if you use cookies/SignalR
+    );
+});
+
+
 
 // Configure MongoDB settings
 builder.Services.Configure<MongoDBSettings>(builder.Configuration.GetSection("MongoDB"));
@@ -176,6 +188,8 @@ builder.Services.AddScoped<ICommunityPostService, CommunityPostService>();
 
 
 var app = builder.Build();
+
+app.UseCors("Dev");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
