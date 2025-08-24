@@ -11,6 +11,13 @@ public class InterestRepository : IInterestRepository
     {
         _interests = dbContext.Interests;
 
+        // index on DegreeId for fast counts
+        var idx = Builders<Domain.Models.Interest.Interest>.IndexKeys.Ascending(x => x.DegreeId);
+        _interests.Indexes.CreateOne(
+            new CreateIndexModel<Domain.Models.Interest.Interest>(idx,
+                new CreateIndexOptions { Name = "ix_interest_degreeid" }));
+
+
         var keys = Builders<Domain.Models.Interest.Interest>.IndexKeys
             .Ascending(x => x.StudentId)
             .Ascending(x => x.DegreeId);
@@ -25,7 +32,7 @@ public class InterestRepository : IInterestRepository
         await _interests.InsertOneAsync(entity);
         return entity.Id;
     }
-    
+
 
     public async Task<List<Domain.Models.Interest.Interest>> GetAllAsync()
         => await _interests.Find(_ => true)
@@ -36,5 +43,13 @@ public class InterestRepository : IInterestRepository
         => await _interests.Find(x => x.StudentId == studentId)
             .SortByDescending(x => x.CreatedAt)
             .ToListAsync();
-}
 
+    public async Task<long> CountByDegreeIdAsync(string degreeId, CancellationToken ct = default)
+    {
+        degreeId = (degreeId ?? string.Empty).Trim();
+        if (string.IsNullOrEmpty(degreeId)) return 0;
+
+        var filter = Builders<Domain.Models.Interest.Interest>.Filter.Eq(i => i.DegreeId, degreeId);
+        return await _interests.CountDocumentsAsync(filter, cancellationToken: ct);
+    }
+}

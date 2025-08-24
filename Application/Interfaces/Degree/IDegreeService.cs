@@ -15,4 +15,7 @@ public interface IDegreeService
     // Cursor-based pagination by university (tuple return; no extra DTO types)
     Task<(IReadOnlyList<DegreeDto> Items, string? NextCursor)>
         GetByUniversityPagedAsync(string universityId, int limit, string? cursor);
+    
+    // Interest and Engagement counts
+    Task<(long InterestCount, long EngagementCount)> GetActivityCountsAsync(string degreeId, CancellationToken ct = default);
 }

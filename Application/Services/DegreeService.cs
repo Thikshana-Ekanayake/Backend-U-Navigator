@@ -6,6 +6,8 @@ using u_navigator_backend.Infrastructure.Repositories.Interfaces.Faculty;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.Engagement;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.Interest;
 
 namespace u_navigator_backend.Application.Services;
 
@@ -13,11 +15,15 @@ public class DegreeService : IDegreeService
 {
     private readonly IDegreeRepository _degreeRepo;
     private readonly IFacultyRepository _facultyRepo;
+    private readonly IInterestRepository _interestRepo;    
+    private readonly IEngagementRepository _engagementRepo; 
 
-    public DegreeService(IDegreeRepository degreeRepo, IFacultyRepository facultyRepo)
+    public DegreeService(IDegreeRepository degreeRepo, IFacultyRepository facultyRepo , IInterestRepository interestRepo, IEngagementRepository engagementRepo)
     {
         _degreeRepo = degreeRepo;
         _facultyRepo = facultyRepo;
+        _interestRepo = interestRepo;
+        _engagementRepo = engagementRepo;
     }
 
     public async Task<DegreeDto> CreateAsync(CreateDegreeDto dto)
@@ -186,6 +192,25 @@ public class DegreeService : IDegreeService
         await _degreeRepo.DeleteAsync(id);
         return true;
     }
+    
+    // counts for interest & engagement by degree
+    public async Task<(long InterestCount, long EngagementCount)> GetActivityCountsAsync(string degreeId, CancellationToken ct = default)
+    {
+        degreeId = (degreeId ?? string.Empty).Trim();
+        if (string.IsNullOrEmpty(degreeId)) return (0, 0);
+
+        // short-circuit if degree doesn't exist:
+        var degree = await _degreeRepo.GetByIdAsync(degreeId);
+        if (degree is null) return (0, 0);
+
+        var interestTask = _interestRepo.CountByDegreeIdAsync(degreeId, ct);
+        var engagementTask = _engagementRepo.CountByDegreeIdAsync(degreeId, ct);
+
+        await Task.WhenAll(interestTask, engagementTask);
+
+        return (interestTask.Result, engagementTask.Result);
+    }
+
 
 
     private static DegreeDto MapToDto(Degree e, string? universityId) => new DegreeDto

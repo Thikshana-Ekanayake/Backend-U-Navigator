@@ -66,4 +66,37 @@ public class DegreeController : ControllerBase
         var ok = await _service.DeleteAsync(id);
         return ok ? NoContent() : NotFound();
     }
+
+    // Returns the Degree details and interest/engagement counts for the given degree.
+    [HttpGet("{degreeId}/activity")]
+    [ProducesResponseType(typeof(DegreeActivityResponse), 200)]
+    [ProducesResponseType(typeof(object), 404)]
+    public async Task<ActionResult<DegreeActivityResponse>> GetActivity(
+        string degreeId,
+        CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(degreeId))
+            return BadRequest(new { error = "degreeId is required." });
+
+        // fetch the full DegreeDto so the client gets all fields
+        var degree = await _service.GetByIdAsync(degreeId);
+        if (degree is null)
+            return NotFound(new { error = "degree not found" });
+
+        var (interestCount, engagementCount) = await _service.GetActivityCountsAsync(degreeId, ct);
+
+        return Ok(new DegreeActivityResponse
+        {
+            Degree = degree,
+            InterestCount = interestCount,
+            EngagementCount = engagementCount
+        });
+    }
+    
+    public sealed class DegreeActivityResponse
+    {
+        public DegreeDto Degree { get; set; } = new DegreeDto();
+        public long InterestCount { get; set; }
+        public long EngagementCount { get; set; }
+    }
 }
