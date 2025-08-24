@@ -32,6 +32,7 @@ public class DegreeService : IDegreeService
             Description = dto.Description,
             OlCriteriaDescription = dto.OlCriteriaDescription,
             AlCriteriaDescription = dto.AlCriteriaDescription,
+            ImageUrl = dto.ImageUrl,
             CreatedAt = now,
             UpdatedAt = now
         };
@@ -106,6 +107,7 @@ public class DegreeService : IDegreeService
         Name = e.Name,
         UniCode = e.UniCode,
         Description = e.Description,
+        ImageUrl = e.ImageUrl,
         OlCriteriaDescription = e.OlCriteriaDescription,
         AlCriteriaDescription = e.AlCriteriaDescription,
     };

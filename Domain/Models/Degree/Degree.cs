@@ -22,6 +22,9 @@ public class Degree
     [BsonElement("description")]
     public string? Description { get; set; }
     
+    [BsonElement("image_url")]
+    public string ImageUrl { get; set; }
+    
     [BsonElement("Ol_criteria_description")]
     public string OlCriteriaDescription { get; set; }
     
