@@ -4,9 +4,11 @@ public class DegreeDto
 {
     public string Id { get; set; }
     public string FacultyId { get; set; }
+    public string UniversityId { get; set; }
     public string Name { get; set; }
     public string UniCode { get; set; }
     public string Description { get; set; }
+    public string ImageUrl { get; set; }
     public string OlCriteriaDescription { get; set; }
     public string AlCriteriaDescription { get; set; }
 }

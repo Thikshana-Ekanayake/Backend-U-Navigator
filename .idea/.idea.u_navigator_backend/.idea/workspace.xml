@@ -11,6 +11,12 @@
   <component name="ChangeListManager">
     <list default="true" id="f8503331-69ad-4896-b755-737a8bd5ace6" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.u_navigator_backend/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Interfaces/Degree/IDegreeService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Interfaces/Degree/IDegreeService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Application/Services/DegreeService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Application/Services/DegreeService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Engagement/EngagementRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Engagement/EngagementRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/Interest/InterestRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/Interest/InterestRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/_Interfaces/Engagement/IEngagementRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/_Interfaces/Engagement/IEngagementRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Infrastructure/Repositories/_Interfaces/Interest/IInterestRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Infrastructure/Repositories/_Interfaces/Interest/IInterestRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,8 +30,10 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/Application/DTOs/Auth/AuthDTO.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/appsettings.json" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/API/appsettings.json" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Domain/Models/Stream/Streams.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/U_Navigator/Backend-U-Navigator/Infrastructure/Repositories/Degree/DegreeRepository.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/bb06f64c178142b0b2d10172f56d4911e8e928/4e/d4becf33/Stream.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
@@ -42,12 +50,13 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    ".NET Launch Settings Profile.u_navigator_backend: Kestrel.executor": "Run",
     ".NET Launch Settings Profile.u_navigator_backend: http.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "Dev-1",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -225,7 +234,55 @@
       <option name="project" value="LOCAL" />
       <updated>1755746344286</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="community post with uploading images on local device and adding ObjectId representation to foreign keys">
+      <option name="closed" value="true" />
+      <created>1755752813242</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1755752813242</updated>
+    </task>
+    <task id="LOCAL-00014" summary="Images of post">
+      <option name="closed" value="true" />
+      <created>1755754928189</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1755754928189</updated>
+    </task>
+    <task id="LOCAL-00015" summary="Reaction and Consultant comment CRUDS">
+      <option name="closed" value="true" />
+      <created>1755798379382</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1755798379383</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Add image Url to degree">
+      <option name="closed" value="true" />
+      <created>1756049196187</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1756049196187</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Add Universoty Id to degree response">
+      <option name="closed" value="true" />
+      <created>1756053066749</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1756053066749</updated>
+    </task>
+    <task id="LOCAL-00018" summary="Adding a paginated get degrees by University Id with next Cursor">
+      <option name="closed" value="true" />
+      <created>1756057860551</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1756057860552</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -258,7 +315,14 @@
     <MESSAGE value="Add missing details to undergraduate and consultant entities" />
     <MESSAGE value="StudentSubbjectResult All APIs" />
     <MESSAGE value="Consultant Qualifications, Interest and Engagement APIS" />
-    <option name="LAST_COMMIT_MESSAGE" value="Consultant Qualifications, Interest and Engagement APIS" />
+    <MESSAGE value="community post with uploading images on local device and adding ObjectId representation to foreign keys" />
+    <MESSAGE value="Images of post" />
+    <MESSAGE value="Reaction and Consultant comment CRUDS" />
+    <MESSAGE value="Add image Url to degree" />
+    <MESSAGE value="wspace xml" />
+    <MESSAGE value="Add Universoty Id to degree response" />
+    <MESSAGE value="Adding a paginated get degrees by University Id with next Cursor" />
+    <option name="LAST_COMMIT_MESSAGE" value="Adding a paginated get degrees by University Id with next Cursor" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
