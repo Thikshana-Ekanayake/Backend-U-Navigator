@@ -74,4 +74,14 @@ public class UniversityController : ControllerBase
             nextCursor
         });
     }
+
+    [HttpGet("{universityId}/overview")]
+    [ProducesResponseType(typeof(UniversityOverviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetOverview(string universityId, CancellationToken ct)
+    {
+        var result = await _service.GetOverviewWithDegreeInterestAsync(universityId, ct);
+        if (result is null) return NotFound();
+        return Ok(result);
+    }
 }

@@ -30,7 +30,17 @@ public class Degree
     
     [BsonElement("Al_criteria_description")]
     public string AlCriteriaDescription { get; set; }
+    
+    [BsonElement("duration")]
+    public string Duration { get; set; } = string.Empty;
 
+    [BsonElement("degree_type")]
+    public string DegreeType { get; set; } = string.Empty;
+
+    //  single BSON element "stream" that stores an array of strings
+    [BsonElement("stream")]
+    public List<string> Stream { get; set; } = new();
+    
     [BsonElement("created_at")]
     public DateTime CreatedAt { get; set; }
 

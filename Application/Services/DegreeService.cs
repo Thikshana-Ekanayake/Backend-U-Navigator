@@ -8,6 +8,7 @@ using System.Text;
 using System.Text.Json;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.Engagement;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.Interest;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.University;
 
 namespace u_navigator_backend.Application.Services;
 
@@ -15,42 +16,64 @@ public class DegreeService : IDegreeService
 {
     private readonly IDegreeRepository _degreeRepo;
     private readonly IFacultyRepository _facultyRepo;
-    private readonly IInterestRepository _interestRepo;    
-    private readonly IEngagementRepository _engagementRepo; 
+    private readonly IInterestRepository _interestRepo;
+    private readonly IEngagementRepository _engagementRepo;
+    private readonly IUniversityRepository _universityRepo;
 
-    public DegreeService(IDegreeRepository degreeRepo, IFacultyRepository facultyRepo , IInterestRepository interestRepo, IEngagementRepository engagementRepo)
+    public DegreeService(
+        IDegreeRepository degreeRepo,
+        IFacultyRepository facultyRepo,
+        IInterestRepository interestRepo,
+        IEngagementRepository engagementRepo,
+        IUniversityRepository universityRepo)
     {
         _degreeRepo = degreeRepo;
         _facultyRepo = facultyRepo;
         _interestRepo = interestRepo;
         _engagementRepo = engagementRepo;
+        _universityRepo = universityRepo;
     }
 
     public async Task<DegreeDto> CreateAsync(CreateDegreeDto dto)
     {
         var now = DateTime.UtcNow;
-        var uni = (dto.UniCode ?? string.Empty).Trim();
+        var uniCode = (dto.UniCode ?? string.Empty).Trim();
 
-        if (await _degreeRepo.ExistsByUniCodeAsync(uni))
-            throw new InvalidOperationException($"Degree with uni_code '{uni}' already exists.");
+        if (await _degreeRepo.ExistsByUniCodeAsync(uniCode))
+            throw new InvalidOperationException($"Degree with uni_code '{uniCode}' already exists.");
 
         var entity = new Degree
         {
             FacultyId = (dto.FacultyId ?? string.Empty).Trim(),
             Name = (dto.Name ?? string.Empty).Trim(),
-            UniCode = uni,
+            UniCode = uniCode,
             Description = dto.Description,
             OlCriteriaDescription = dto.OlCriteriaDescription,
             AlCriteriaDescription = dto.AlCriteriaDescription,
             ImageUrl = dto.ImageUrl,
+
+            // NEW FIELDS
+            Duration = dto.Duration,
+            DegreeType = dto.DegreeType,
+            Stream = dto.Stream ?? new List<string>(),
+
             CreatedAt = now,
             UpdatedAt = now
         };
 
         await _degreeRepo.AddAsync(entity);
 
+        // Resolve university meta for the dto
         var fac = await _facultyRepo.GetByIdAsync(entity.FacultyId);
-        return MapToDto(entity, fac?.UniversityId);
+        var uniId = fac?.UniversityId ?? string.Empty;
+        var uniName = string.Empty;
+        if (!string.IsNullOrWhiteSpace(uniId))
+        {
+            var uni = await _universityRepo.GetByIdAsync(uniId);
+            uniName = uni?.Name ?? string.Empty;
+        }
+
+        return MapToDto(entity, uniId, uniName);
     }
 
     public async Task<DegreeDto?> GetByIdAsync(string id)
@@ -59,7 +82,17 @@ public class DegreeService : IDegreeService
         if (e is null) return null;
 
         var fac = await _facultyRepo.GetByIdAsync(e.FacultyId);
-        return MapToDto(e, fac?.UniversityId);
+        var uniId = fac?.UniversityId ?? string.Empty;
+
+        // Enrich with UniversityName for single-degree fetch
+        string uniName = string.Empty;
+        if (!string.IsNullOrWhiteSpace(uniId))
+        {
+            var uni = await _universityRepo.GetByIdAsync(uniId);
+            uniName = uni?.Name ?? string.Empty;
+        }
+
+        return MapToDto(e, uniId, uniName);
     }
 
     public async Task<DegreeDto?> GetByUniCodeAsync(string uniCode)
@@ -68,7 +101,17 @@ public class DegreeService : IDegreeService
         if (e is null) return null;
 
         var fac = await _facultyRepo.GetByIdAsync(e.FacultyId);
-        return MapToDto(e, fac?.UniversityId);
+        var uniId = fac?.UniversityId ?? string.Empty;
+
+        // Enrich with UniversityName for single-degree fetch
+        string uniName = string.Empty;
+        if (!string.IsNullOrWhiteSpace(uniId))
+        {
+            var uni = await _universityRepo.GetByIdAsync(uniId);
+            uniName = uni?.Name ?? string.Empty;
+        }
+
+        return MapToDto(e, uniId, uniName);
     }
 
     public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
@@ -84,7 +127,7 @@ public class DegreeService : IDegreeService
         foreach (var d in degrees)
         {
             facultyMap.TryGetValue(d.FacultyId, out var uniId);
-            result.Add(MapToDto(d, uniId));
+            result.Add(MapToDto(d, uniId)); // keep list endpoints light (no extra uni lookup)
         }
 
         return result;
@@ -100,11 +143,10 @@ public class DegreeService : IDegreeService
 
         var result = new List<DegreeDto>(degrees.Count);
         foreach (var d in degrees)
-            result.Add(MapToDto(d, uniId));
+            result.Add(MapToDto(d, uniId)); // ID only for lists
 
         return result;
     }
-
 
     // Non-paged (optional; keep if needed)
     public async Task<IReadOnlyList<DegreeDto>> GetByUniversityAsync(string universityId)
@@ -123,7 +165,7 @@ public class DegreeService : IDegreeService
 
         var result = new List<DegreeDto>(degrees.Count);
         foreach (var d in degrees)
-            result.Add(MapToDto(d, universityId));
+            result.Add(MapToDto(d, universityId)); // ID only for lists
 
         return result;
     }
@@ -177,12 +219,21 @@ public class DegreeService : IDegreeService
         existing.Description = dto.Description;
         existing.OlCriteriaDescription = dto.OlCriteriaDescription;
         existing.AlCriteriaDescription = dto.AlCriteriaDescription;
+
+        // NEW FIELDS
+        existing.Duration = dto.Duration;
+        existing.DegreeType = dto.DegreeType;
+        existing.Stream = dto.Stream ?? new List<string>();
+
         existing.UpdatedAt = DateTime.UtcNow;
 
         await _degreeRepo.UpdateAsync(id, existing);
 
         var fac = await _facultyRepo.GetByIdAsync(existing.FacultyId);
-        return MapToDto(existing, fac?.UniversityId);
+        var uniId = fac?.UniversityId ?? string.Empty;
+
+        // Keep update lightweight; UniversityName optional for update return
+        return MapToDto(existing, uniId);
     }
 
     public Task<bool> DeleteAsync(string id) => WrapDeleteAsync(id);
@@ -192,9 +243,10 @@ public class DegreeService : IDegreeService
         await _degreeRepo.DeleteAsync(id);
         return true;
     }
-    
+
     // counts for interest & engagement by degree
-    public async Task<(long InterestCount, long EngagementCount)> GetActivityCountsAsync(string degreeId, CancellationToken ct = default)
+    public async Task<(long InterestCount, long EngagementCount)> GetActivityCountsAsync(string degreeId,
+        CancellationToken ct = default)
     {
         degreeId = (degreeId ?? string.Empty).Trim();
         if (string.IsNullOrEmpty(degreeId)) return (0, 0);
@@ -211,20 +263,27 @@ public class DegreeService : IDegreeService
         return (interestTask.Result, engagementTask.Result);
     }
 
-
-
-    private static DegreeDto MapToDto(Degree e, string? universityId) => new DegreeDto
+    // --- Mapping helpers ---
+    private static DegreeDto MapToDto(Degree e, string? universityId, string? universityName) => new DegreeDto
     {
         Id = e.Id,
         FacultyId = e.FacultyId,
         UniversityId = universityId ?? string.Empty,
+        UniversityName = universityName ?? string.Empty,
         Name = e.Name,
         UniCode = e.UniCode,
         Description = e.Description,
         ImageUrl = e.ImageUrl,
         OlCriteriaDescription = e.OlCriteriaDescription,
-        AlCriteriaDescription = e.AlCriteriaDescription
+        AlCriteriaDescription = e.AlCriteriaDescription,
+        Duration = e.Duration,
+        DegreeType = e.DegreeType,
+        Stream = e.Stream ?? new()
     };
+
+    // Convenience overload used by list endpoints / lightweight paths
+    private static DegreeDto MapToDto(Degree e, string? universityId) =>
+        MapToDto(e, universityId, null);
 
     // --- Cursor helpers (opaque Base64 JSON) ---
     private sealed class CursorPayload
