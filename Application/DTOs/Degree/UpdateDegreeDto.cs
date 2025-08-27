@@ -7,4 +7,7 @@ public class UpdateDegreeDto
     public string Description { get; set; }
     public string OlCriteriaDescription { get; set; }
     public string AlCriteriaDescription { get; set; }
+    public string Duration { get; set; }
+    public string DegreeType { get; set; }
+    public List<string> Stream { get; set; } = new();
 }
