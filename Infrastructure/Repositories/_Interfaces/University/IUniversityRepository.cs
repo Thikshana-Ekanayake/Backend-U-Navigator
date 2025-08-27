@@ -7,4 +7,5 @@ public interface IUniversityRepository
     Task AddAsync(Domain.Models.University.University university);
     Task UpdateAsync(string id, Domain.Models.University.University university);
     Task DeleteAsync(string id);
+    Task<IReadOnlyList<Domain.Models.University.University>> GetByIdsAsync(IEnumerable<string> ids);
 }

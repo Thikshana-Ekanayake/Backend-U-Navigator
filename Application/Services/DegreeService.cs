@@ -114,6 +114,25 @@ public class DegreeService : IDegreeService
         return MapToDto(e, uniId, uniName);
     }
 
+    // public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
+    // {
+    //     var degrees = await _degreeRepo.GetAllAsync();
+    //     if (degrees.Count == 0) return Array.Empty<DegreeDto>();
+    //
+    //     var facultyIds = degrees.Select(d => d.FacultyId).Distinct().ToList();
+    //     var faculties = await _facultyRepo.GetByIdsAsync(facultyIds);
+    //     var facultyMap = faculties.ToDictionary(f => f.Id, f => f.UniversityId);
+    //
+    //     var result = new List<DegreeDto>(degrees.Count);
+    //     foreach (var d in degrees)
+    //     {
+    //         facultyMap.TryGetValue(d.FacultyId, out var uniId);
+    //         result.Add(MapToDto(d, uniId)); // keep list endpoints light (no extra uni lookup)
+    //     }
+    //
+    //     return result;
+    // }
+    
     public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
     {
         var degrees = await _degreeRepo.GetAllAsync();
@@ -121,13 +140,26 @@ public class DegreeService : IDegreeService
 
         var facultyIds = degrees.Select(d => d.FacultyId).Distinct().ToList();
         var faculties = await _facultyRepo.GetByIdsAsync(facultyIds);
-        var facultyMap = faculties.ToDictionary(f => f.Id, f => f.UniversityId);
+        var facultyToUniId = faculties.ToDictionary(f => f.Id, f => f.UniversityId ?? string.Empty);
+
+        // NEW: get all university names in one go
+        var uniIds = facultyToUniId.Values.Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
+
+        // Add this method if you don't have it already
+        // Task<IReadOnlyList<University>> GetByIdsAsync(IEnumerable<string> ids);
+        var universities = await _universityRepo.GetByIdsAsync(uniIds);
+        var uniIdToName = universities.ToDictionary(u => u.Id, u => u.Name ?? string.Empty);
 
         var result = new List<DegreeDto>(degrees.Count);
         foreach (var d in degrees)
         {
-            facultyMap.TryGetValue(d.FacultyId, out var uniId);
-            result.Add(MapToDto(d, uniId)); // keep list endpoints light (no extra uni lookup)
+            facultyToUniId.TryGetValue(d.FacultyId, out var uniId);
+            string uniName = string.Empty;
+            if (!string.IsNullOrEmpty(uniId))
+                uniIdToName.TryGetValue(uniId, out uniName);
+
+            // IMPORTANT: use the 3-arg mapper so we include the name
+            result.Add(MapToDto(d, uniId, uniName));
         }
 
         return result;

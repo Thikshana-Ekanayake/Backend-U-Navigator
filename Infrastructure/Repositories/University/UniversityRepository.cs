@@ -26,4 +26,19 @@ public class UniversityRepository : IUniversityRepository
 
     public async Task DeleteAsync(string id) =>
         await _universities.DeleteOneAsync(u => u.Id == id);
+    
+    public async Task<IReadOnlyList<Domain.Models.University.University>> GetByIdsAsync(IEnumerable<string> ids)
+    {
+        var idList = ids?
+            .Where(s => !string.IsNullOrWhiteSpace(s))
+            .Distinct()
+            .ToList() ?? new List<string>();
+
+        if (idList.Count == 0)
+            return System.Array.Empty<Domain.Models.University.University>();
+
+        var filter = Builders<Domain.Models.University.University>.Filter.In(u => u.Id, idList);
+        var list = await _universities.Find(filter).ToListAsync();
+        return list;
+    }
 }
