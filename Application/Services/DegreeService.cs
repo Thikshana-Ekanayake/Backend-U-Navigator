@@ -72,8 +72,15 @@ public class DegreeService : IDegreeService
             var uni = await _universityRepo.GetByIdAsync(uniId);
             uniName = uni?.Name ?? string.Empty;
         }
+        
+        string uniLogoUrl = string.Empty;
+        if (!string.IsNullOrWhiteSpace(uniId))
+        {
+            var uni = await _universityRepo.GetByIdAsync(uniId);
+            uniLogoUrl = uni?.LogoUrl ?? string.Empty;
+        }
 
-        return MapToDto(entity, uniId, uniName);
+        return MapToDto(entity, uniId, uniName, uniLogoUrl);
     }
 
     public async Task<DegreeDto?> GetByIdAsync(string id)
@@ -91,8 +98,15 @@ public class DegreeService : IDegreeService
             var uni = await _universityRepo.GetByIdAsync(uniId);
             uniName = uni?.Name ?? string.Empty;
         }
+        
+        string uniLogoUrl = string.Empty;
+        if (!string.IsNullOrWhiteSpace(uniId))
+        {
+            var uni = await _universityRepo.GetByIdAsync(uniId);
+            uniLogoUrl = uni?.LogoUrl ?? string.Empty;
+        }
 
-        return MapToDto(e, uniId, uniName);
+        return MapToDto(e, uniId, uniName, uniLogoUrl);
     }
 
     public async Task<DegreeDto?> GetByUniCodeAsync(string uniCode)
@@ -110,8 +124,15 @@ public class DegreeService : IDegreeService
             var uni = await _universityRepo.GetByIdAsync(uniId);
             uniName = uni?.Name ?? string.Empty;
         }
+        
+        string uniLogoUrl = string.Empty;
+        if (!string.IsNullOrWhiteSpace(uniId))
+        {
+            var uni = await _universityRepo.GetByIdAsync(uniId);
+            uniLogoUrl = uni?.LogoUrl ?? string.Empty;
+        }
 
-        return MapToDto(e, uniId, uniName);
+        return MapToDto(e, uniId, uniName, uniLogoUrl);
     }
 
     // public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
@@ -145,10 +166,10 @@ public class DegreeService : IDegreeService
         // NEW: get all university names in one go
         var uniIds = facultyToUniId.Values.Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
 
-        // Add this method if you don't have it already
-        // Task<IReadOnlyList<University>> GetByIdsAsync(IEnumerable<string> ids);
+        
         var universities = await _universityRepo.GetByIdsAsync(uniIds);
         var uniIdToName = universities.ToDictionary(u => u.Id, u => u.Name ?? string.Empty);
+        var uniIdToLogoUrl = universities.ToDictionary(u => u.Id, u => u.LogoUrl ?? string.Empty);
 
         var result = new List<DegreeDto>(degrees.Count);
         foreach (var d in degrees)
@@ -157,9 +178,13 @@ public class DegreeService : IDegreeService
             string uniName = string.Empty;
             if (!string.IsNullOrEmpty(uniId))
                 uniIdToName.TryGetValue(uniId, out uniName);
+            
+            string uniLogoUrl = string.Empty;
+            if (!string.IsNullOrEmpty(uniId))
+                uniIdToLogoUrl.TryGetValue(uniId, out uniLogoUrl);
 
             // IMPORTANT: use the 3-arg mapper so we include the name
-            result.Add(MapToDto(d, uniId, uniName));
+            result.Add(MapToDto(d, uniId, uniName, uniLogoUrl));
         }
 
         return result;
@@ -296,12 +321,13 @@ public class DegreeService : IDegreeService
     }
 
     // --- Mapping helpers ---
-    private static DegreeDto MapToDto(Degree e, string? universityId, string? universityName) => new DegreeDto
+    private static DegreeDto MapToDto(Degree e, string? universityId, string? universityName,string? universityLogoUrl) => new DegreeDto
     {
         Id = e.Id,
         FacultyId = e.FacultyId,
         UniversityId = universityId ?? string.Empty,
         UniversityName = universityName ?? string.Empty,
+        UniversityLogoUrl = universityLogoUrl ?? string.Empty,
         Name = e.Name,
         UniCode = e.UniCode,
         Description = e.Description,
@@ -315,7 +341,7 @@ public class DegreeService : IDegreeService
 
     // Convenience overload used by list endpoints / lightweight paths
     private static DegreeDto MapToDto(Degree e, string? universityId) =>
-        MapToDto(e, universityId, null);
+        MapToDto(e, universityId, null,null);
 
     // --- Cursor helpers (opaque Base64 JSON) ---
     private sealed class CursorPayload
