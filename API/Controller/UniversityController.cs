@@ -75,6 +75,15 @@ public class UniversityController : ControllerBase
         });
     }
 
+    [HttpGet("{universityId}/degreeswithcount")]
+    public async Task<IActionResult> GetDegreesByUniversity(
+        string universityId,
+        CancellationToken ct)
+    {
+        var items = await _service.GetDegreesByUniversityIdWithCountsAsync(universityId, ct);
+        return Ok(items);
+    }
+
     [HttpGet("{universityId}/overview")]
     [ProducesResponseType(typeof(UniversityOverviewDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

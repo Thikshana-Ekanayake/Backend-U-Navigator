@@ -11,6 +11,7 @@ public interface IUniversityService
     Task AddAsync(UniversityDto dto);
     Task UpdateAsync(string id, UniversityDto dto);
     Task DeleteAsync(string id);
-    
+    Task<List<DegreeWithCountsDto>> GetDegreesByUniversityIdWithCountsAsync(string universityId, CancellationToken ct = default);
+
     Task<UniversityOverviewDto?> GetOverviewWithDegreeInterestAsync(string universityId, CancellationToken ct = default);
 }

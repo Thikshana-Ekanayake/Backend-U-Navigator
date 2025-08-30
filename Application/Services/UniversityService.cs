@@ -192,4 +192,60 @@ public class UniversityService:IUniversityService
                 MostInterested = ordered
             };
         }
+
+    public async Task<List<DegreeWithCountsDto>> GetDegreesByUniversityIdWithCountsAsync(string universityId, CancellationToken ct = default)
+    {
+        universityId = (universityId ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(universityId))
+            return new List<DegreeWithCountsDto>();
+
+        // Ensure university exists (optional but nice)
+        var uni = await _repository.GetByIdAsync(universityId);
+        if (uni is null) return new List<DegreeWithCountsDto>();
+
+        // Faculties for this university
+        var facultyIds = await _facultyRepo.GetIdsByUniversityIdAsync(universityId);
+        if (facultyIds.Count == 0) return new List<DegreeWithCountsDto>();
+
+        // Degrees under those faculties
+        var degrees = await _degreeRepo.GetByFacultyIdsAsync(facultyIds);
+        if (degrees.Count == 0) return new List<DegreeWithCountsDto>();
+
+        // Count per degree (bounded parallelism to avoid hammering the DB)
+        var bag = new System.Collections.Concurrent.ConcurrentBag<DegreeWithCountsDto>();
+        using var throttler = new SemaphoreSlim(12); // tune as needed
+
+        var tasks = degrees.Select(async d =>
+        {
+            await throttler.WaitAsync(ct);
+            try
+            {
+                var interestTask = _interestRepo.CountByDegreeIdAsync(d.Id, ct);
+                var engagementTask = _engagementRepo.CountByDegreeIdAsync(d.Id, ct);
+                await Task.WhenAll(interestTask, engagementTask);
+
+                bag.Add(new DegreeWithCountsDto
+                {
+                    Id = d.Id,
+                    Name = d.Name,
+                    ImageUrl = d.ImageUrl ?? string.Empty,
+                    InterestCount = interestTask.Result,
+                    EngagementCount = engagementTask.Result
+                });
+            }
+            finally
+            {
+                throttler.Release();
+            }
+        }).ToList();
+
+        await Task.WhenAll(tasks);
+
+        // Sort: interest desc, then engagement desc
+        return bag
+            .OrderByDescending(x => x.InterestCount)
+            .ThenByDescending(x => x.EngagementCount)
+            .ToList();
+    }
+
 }
