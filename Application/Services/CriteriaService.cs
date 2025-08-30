@@ -128,6 +128,18 @@ public class CriteriaService : ICriteriaService
         var mapped = await Task.WhenAll(list.Select(MapAsync));
         return mapped;
     }
+    
+    public async Task<IReadOnlyList<CriteriaDto>> GetByDegreeIdAsync(string degreeId, int skip = 0, int limit = 100)
+    {
+        var degId = (degreeId ?? string.Empty).Trim();
+        if (string.IsNullOrEmpty(degId))
+            throw new InvalidOperationException("DegreeId is required.");
+
+        var list = await _criteriaRepo.GetByDegreeIdAsync(degId, skip, Math.Clamp(limit, 1, 500));
+        var mapped = await Task.WhenAll(list.Select(MapAsync));
+        return mapped;
+    }
+    
 
     private async Task<CriteriaDto> MapAsync(Criteria e)
     {
@@ -147,6 +159,8 @@ public class CriteriaService : ICriteriaService
 
             SubjectId = e.SubjectId,
             SubjectMetaCode = subj?.MetaCode ?? string.Empty,
+            SubjectName = subj?.Name ?? string.Empty,         
+            SubjectType = subj?.SubjectType ?? string.Empty, 
 
             DegreeId = e.DegreeId,
             DegreeUniCode = deg?.UniCode ?? string.Empty, // CHANGED

@@ -63,4 +63,10 @@ public class CriteriaController : ControllerBase
     public async Task<ActionResult<IReadOnlyList<CriteriaDto>>> GetBySubjectMeta(
         string subjectMetaCode, [FromQuery] int skip = 0, [FromQuery] int limit = 100)
         => Ok(await _service.GetBySubjectMetaAsync(subjectMetaCode, skip, limit));
+    
+    // GET: api/criteria/by-degree/{degreeId}?skip=0&limit=100
+    [HttpGet("by-degree-id/{degreeId}")]
+    public async Task<ActionResult<IReadOnlyList<CriteriaDto>>> GetByDegreeId(
+        string degreeId, [FromQuery] int skip = 0, [FromQuery] int limit = 100)
+        => Ok(await _service.GetByDegreeIdAsync(degreeId, skip, limit));
 }

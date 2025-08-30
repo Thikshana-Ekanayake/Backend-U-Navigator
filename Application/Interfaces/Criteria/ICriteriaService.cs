@@ -13,4 +13,5 @@ public interface ICriteriaService
     // Queries
     Task<IReadOnlyList<CriteriaDto>> GetByDegreeUniCodeAsync(string degreeUniCode, int skip = 0, int limit = 100); 
     Task<IReadOnlyList<CriteriaDto>> GetBySubjectMetaAsync(string subjectMetaCode, int skip = 0, int limit = 100);
+    Task<IReadOnlyList<CriteriaDto>> GetByDegreeIdAsync(string degreeId, int skip = 0, int limit = 100);
 }

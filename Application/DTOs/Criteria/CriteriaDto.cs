@@ -6,6 +6,8 @@ public class CriteriaDto
 
     public string SubjectId { get; set; } = default!;
     public string SubjectMetaCode { get; set; } = default!;
+    public string SubjectName { get; set; } = default!;      // <--- NEW
+    public string SubjectType { get; set; } = default!;  
 
     public string DegreeId { get; set; } = default!;
     public string DegreeUniCode { get; set; } = default!;
