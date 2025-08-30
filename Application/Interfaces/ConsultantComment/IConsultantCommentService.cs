@@ -11,4 +11,5 @@ public interface IConsultantCommentService
     Task<List<ConsultantCommentDto>> GetAllAsync();
     Task<List<ConsultantCommentDto>> GetByConsultantIdAsync(string consultantId);
     Task<List<ConsultantCommentDto>> GetByUserIdAsync(string userId);
+    Task<List<ConsultantCommentDto>> GetByDegreeIdAsync(string degreeId);
 }

@@ -4,6 +4,8 @@ using u_navigator_backend.Application.Interfaces.ConsultantComment;
 
 namespace u_navigator_backend.API.Controllers;
 
+[ApiController]
+[Route("api/consultantComment")]
 public class ConsultantCommentController : ControllerBase
 {
     private readonly IConsultantCommentService _service;
@@ -39,4 +41,8 @@ public class ConsultantCommentController : ControllerBase
     [HttpGet("by-user/{userId}")]
     public async Task<IActionResult> GetByUserId(string userId)
         => Ok(await _service.GetByUserIdAsync(userId));
+    
+    [HttpGet("by-degree/{degreeId}")]
+    public async Task<IActionResult> GetByDegreeId(string degreeId)
+        => Ok(await _service.GetByDegreeIdAsync(degreeId));
 }

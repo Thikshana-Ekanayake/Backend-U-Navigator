@@ -50,6 +50,12 @@ public class ConsultantCommentService : IConsultantCommentService
 
     public async Task<List<ConsultantCommentDto>> GetByUserIdAsync(string userId)
         => (await _repo.GetByUserIdAsync(userId)).Select(ToDto).ToList();
+    
+    public async Task<List<ConsultantCommentDto>> GetByDegreeIdAsync(string degreeId)
+    {
+        var list = await _repo.GetByDegreeIdAsync(degreeId);
+        return list.Select(ToDto).ToList();
+    }
 
     private static ConsultantCommentDto ToDto(ConsultantComment e) => new()
     {

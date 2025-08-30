@@ -23,7 +23,10 @@ public class ConsultantCommentRepository : IConsultantCommentRepository
             new CreateIndexModel<Domain.Models.ConsultantComment.ConsultantComment>(
                 Builders<Domain.Models.ConsultantComment.ConsultantComment>.IndexKeys.Ascending(x => x.ConsultantId)
                     .Descending(x => x.CreatedAt),
-                new CreateIndexOptions { Name = "ix_consultant_created" })
+                new CreateIndexOptions { Name = "ix_consultant_created" }),
+            new CreateIndexModel<Domain.Models.ConsultantComment.ConsultantComment>(
+            Builders<Domain.Models.ConsultantComment.ConsultantComment>.IndexKeys.Ascending(x => x.DegreeId).Descending(x => x.CreatedAt),
+            new CreateIndexOptions { Name = "ix_degree_created" })
         });
     }
 
@@ -59,4 +62,11 @@ public class ConsultantCommentRepository : IConsultantCommentRepository
 
     public async Task<List<Domain.Models.ConsultantComment.ConsultantComment>> GetByUserIdAsync(string userId)
         => await _consultantComments.Find(x => x.UserId == userId).SortByDescending(x => x.CreatedAt).ToListAsync();
+    
+    public async Task<List<Domain.Models.ConsultantComment.ConsultantComment>> GetByDegreeIdAsync(string degreeId)
+        => await _consultantComments
+            .Find(x => x.DegreeId == degreeId)
+            .SortByDescending(x => x.CreatedAt)
+            .ToListAsync();
+
 }
