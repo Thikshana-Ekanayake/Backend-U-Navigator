@@ -66,6 +66,12 @@ namespace u_navigator_backend.Application.Services
 
         public async Task<List<CommunityPostDto>> GetByUserIdAsync(string userId)
             => (await _repo.GetByUserIdAsync(userId)).Select(ToDto).ToList();
+        
+        public async Task<List<CommunityPostDto>> GetByDegreeIdAsync(string degreeId)
+        {
+            var list = await _repo.GetByDegreeIdAsync(degreeId);
+            return list.Select(ToDto).ToList();
+        }
 
         private static CommunityPostDto ToDto(CommunityPost p) => new()
         {

@@ -23,6 +23,7 @@ namespace u_navigator_backend.Infrastructure.Repositories.Posts
                 new CreateIndexModel<CommunityPost>(
                     Builders<CommunityPost>.IndexKeys.Ascending(x => x.DegreeId).Descending(x => x.CreatedAt),
                     new CreateIndexOptions { Name = "ix_degree_created" })
+                
             });
         }
 
@@ -42,5 +43,11 @@ namespace u_navigator_backend.Infrastructure.Repositories.Posts
 
         public async Task<CommunityPost?> GetByIdAsync(string id)
             => await _communityPosts.Find(x => x.Id == id).FirstOrDefaultAsync();
+        
+        public async Task<List<CommunityPost>> GetByDegreeIdAsync(string degreeId)
+            => await _communityPosts
+                .Find(x => x.DegreeId == degreeId)
+                .SortByDescending(x => x.CreatedAt)
+                .ToListAsync();
     }
 }

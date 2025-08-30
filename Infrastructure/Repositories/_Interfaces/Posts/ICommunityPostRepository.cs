@@ -9,5 +9,6 @@
         Task<List<CommunityPost>> GetAllAsync();
         Task<List<CommunityPost>> GetByUserIdAsync(string userId);
         Task<CommunityPost?> GetByIdAsync(string id);
+        Task<List<CommunityPost>> GetByDegreeIdAsync(string degreeId);
     }
 }

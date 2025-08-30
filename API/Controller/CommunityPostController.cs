@@ -27,9 +27,10 @@ namespace u_navigator_backend.API.Controllers
             return CreatedAtAction(nameof(GetAll), null, created);
         }
 
-        // ✅ GET /api/communityPost/image/{id} -> streams the image from GridFS
+        // GET /api/communityPost/image/{id} -> streams the image from GridFS
         [HttpGet("image/{id}")]
-        public async Task<IActionResult> GetImage(string id, [FromServices] IImageStore imageStore, CancellationToken ct)
+        public async Task<IActionResult> GetImage(string id, [FromServices] IImageStore imageStore,
+            CancellationToken ct)
         {
             var res = await imageStore.DownloadAsync(id, ct);
             if (res is null) return NotFound();
@@ -46,5 +47,11 @@ namespace u_navigator_backend.API.Controllers
         [HttpGet("by-user/{userId}")]
         public async Task<IActionResult> GetByUserId(string userId)
             => Ok(await _service.GetByUserIdAsync(userId));
+
+        [HttpGet("by-degree/{degreeId}")]
+        public async Task<IActionResult> GetByDegreeId(string degreeId)
+            => Ok(await _service.GetByDegreeIdAsync(degreeId));
     }
 }
+ 
+    

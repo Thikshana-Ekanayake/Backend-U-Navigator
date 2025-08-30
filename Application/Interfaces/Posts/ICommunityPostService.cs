@@ -8,5 +8,7 @@ namespace u_navigator_backend.Application.Interfaces.Posts
         Task<CommunityPostDto> CreateFromFileAsync(CreateCommunityPostForm form, CancellationToken ct = default);
         Task<List<CommunityPostDto>> GetAllAsync();
         Task<List<CommunityPostDto>> GetByUserIdAsync(string userId);
+        Task<List<CommunityPostDto>> GetByDegreeIdAsync(string degreeId);
+
     }
 }
