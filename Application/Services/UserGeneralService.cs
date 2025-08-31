@@ -11,9 +11,9 @@ namespace u_navigator_backend.Application.Services
         private const long MaxBytes = 10_000_000; // 10MB
 
         private readonly IUserGeneralRepository _userGeneralRepo;
-        private readonly IImageStore _imageStore;
+        private readonly IProfileImageStore _imageStore;
 
-        public UserGeneralService(IUserGeneralRepository userGeneralRepo, IImageStore imageStore)
+        public UserGeneralService(IUserGeneralRepository userGeneralRepo, IProfileImageStore imageStore)
         {
             _userGeneralRepo = userGeneralRepo;
             _imageStore = imageStore;

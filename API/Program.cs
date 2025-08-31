@@ -111,6 +111,7 @@ builder.Services.AddAuthorization();
 
 //GridFS Image Store
 builder.Services.AddSingleton<IImageStore, GridFsImageStore>();
+builder.Services.AddSingleton<IProfileImageStore, GridFsProfileImageStore>();
 
 // Add services to the container.
 
