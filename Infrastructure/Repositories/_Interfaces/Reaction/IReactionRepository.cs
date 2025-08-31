@@ -10,4 +10,5 @@ public interface IReactionRepository
     Task<List<Domain.Models.Reaction.Reaction>> GetByPostIdAsync(string postId);
     Task<List<Domain.Models.Reaction.Reaction>> GetByCommentIdAsync(string commentId);
     Task<List<Domain.Models.Reaction.Reaction>> GetByConsultantCommentIdAsync(string consultantCommentId);
+    
 }

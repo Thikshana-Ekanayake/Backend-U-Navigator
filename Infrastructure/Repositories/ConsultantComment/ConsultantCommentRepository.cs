@@ -10,6 +10,8 @@ public class ConsultantCommentRepository : IConsultantCommentRepository
     public ConsultantCommentRepository(MongoDBContext db)
     {
         _consultantComments = db.ConsultantComments;
+        
+        
 
         _consultantComments.Indexes.CreateMany(new[]
         {
@@ -68,5 +70,7 @@ public class ConsultantCommentRepository : IConsultantCommentRepository
             .Find(x => x.DegreeId == degreeId)
             .SortByDescending(x => x.CreatedAt)
             .ToListAsync();
+    
+
 
 }

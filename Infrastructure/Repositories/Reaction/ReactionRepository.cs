@@ -80,4 +80,6 @@ public class ReactionRepository : IReactionRepository
     public async Task<List<Domain.Models.Reaction.Reaction>> GetByConsultantCommentIdAsync(string consultantCommentId)
         => await _reactions.Find(x => x.ConsultantCommentId == consultantCommentId).SortByDescending(x => x.CreatedAt)
             .ToListAsync();
+    
+ 
 }
