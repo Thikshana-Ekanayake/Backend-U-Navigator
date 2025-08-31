@@ -22,6 +22,7 @@ using u_navigator_backend.Application.Interfaces.StudentSubjectResult;
 using u_navigator_backend.Application.Interfaces.Subject;
 using u_navigator_backend.Application.Interfaces.SubjectStream;
 using u_navigator_backend.Application.Interfaces.University;
+using u_navigator_backend.Application.Interfaces.User;
 using u_navigator_backend.Application.Interfaces.ZScore;
 using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
@@ -110,6 +111,7 @@ builder.Services.AddAuthorization();
 
 //GridFS Image Store
 builder.Services.AddSingleton<IImageStore, GridFsImageStore>();
+builder.Services.AddSingleton<IProfileImageStore, GridFsProfileImageStore>();
 
 // Add services to the container.
 
@@ -130,6 +132,7 @@ builder.Services.AddScoped<ICommunityPostRepository, CommunityPostRepository>();
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IUserGeneralService, UserGeneralService>();
 
 
 builder.Services.AddScoped<IUniversityRepository, UniversityRepository>();

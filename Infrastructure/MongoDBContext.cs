@@ -33,6 +33,8 @@ namespace u_navigator_backend.Infrastructure
         private readonly IMongoDatabase _resultDataDb;
 
         private readonly GridFSBucket _postImagesBucket;
+        // 🔹 ADD THIS: bucket for user profile images (lives in Users DB)
+        private readonly GridFSBucket _profileImagesBucket;
 
 
 
@@ -50,8 +52,16 @@ namespace u_navigator_backend.Infrastructure
                 ChunkSizeBytes = 255 * 1024
             });
 
+            _profileImagesBucket = new GridFSBucket(_userDb, new GridFSBucketOptions
+            {
+                BucketName = "profile_images", // profile_images.files / profile_images.chunks in Users DB
+                ChunkSizeBytes = 255 * 1024
+            });
+
         }
 
+        // 🔹 ADD THIS property
+        public IGridFSBucket ProfileImagesBucket => _profileImagesBucket;
         public IGridFSBucket PostImagesBucket => _postImagesBucket;
 
         public IMongoCollection<User> Users => _userDb.GetCollection<User>("Users");
