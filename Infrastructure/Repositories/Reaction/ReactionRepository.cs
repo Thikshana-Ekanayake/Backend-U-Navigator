@@ -13,35 +13,41 @@ public class ReactionRepository : IReactionRepository
 
         _reactions.Indexes.CreateMany(new[]
         {
-            new CreateIndexModel<Domain.Models.Reaction.Reaction>(Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Descending(x => x.CreatedAt),
+            new CreateIndexModel<Domain.Models.Reaction.Reaction>(
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Descending(x => x.CreatedAt),
                 new CreateIndexOptions { Name = "ix_created_at" }),
             new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.UserId).Descending(x => x.CreatedAt),
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.UserId)
+                    .Descending(x => x.CreatedAt),
                 new CreateIndexOptions { Name = "ix_user_created" }),
             new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.PostId).Descending(x => x.CreatedAt),
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.PostId)
+                    .Descending(x => x.CreatedAt),
                 new CreateIndexOptions { Name = "ix_post_created" }),
             new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.CommentId).Descending(x => x.CreatedAt),
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.CommentId)
+                    .Descending(x => x.CreatedAt),
                 new CreateIndexOptions { Name = "ix_comment_created" }),
             new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.ConsultantCommentId).Descending(x => x.CreatedAt),
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.ConsultantCommentId)
+                    .Descending(x => x.CreatedAt),
                 new CreateIndexOptions { Name = "ix_consultant_comment_created" }),
-            
-                // query by PostId (count reactions per post)
-                new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                    Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.PostId),
-                    new CreateIndexOptions { Name = "ix_post" }),
 
-                // query by UserId (optional: "all reactions by a user")
-                new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                    Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.UserId).Descending(x => x.CreatedAt),
-                    new CreateIndexOptions { Name = "ix_user_created" }),
+            // query by PostId (count reactions per post)
+            new CreateIndexModel<Domain.Models.Reaction.Reaction>(
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.PostId),
+                new CreateIndexOptions { Name = "ix_post" }),
 
-                // fallback sort index
-                new CreateIndexModel<Domain.Models.Reaction.Reaction>(
-                    Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Descending(x => x.CreatedAt),
-                    new CreateIndexOptions { Name = "ix_created_at" })
+            // query by UserId (optional: "all reactions by a user")
+            new CreateIndexModel<Domain.Models.Reaction.Reaction>(
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Ascending(x => x.UserId)
+                    .Descending(x => x.CreatedAt),
+                new CreateIndexOptions { Name = "ix_user_created" }),
+
+            // fallback sort index
+            new CreateIndexModel<Domain.Models.Reaction.Reaction>(
+                Builders<Domain.Models.Reaction.Reaction>.IndexKeys.Descending(x => x.CreatedAt),
+                new CreateIndexOptions { Name = "ix_created_at" })
         });
     }
 
