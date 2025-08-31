@@ -3,7 +3,9 @@ using u_navigator_backend.Application.DTOs.Comment;
 using u_navigator_backend.Application.Interfaces.Comment;
 
 namespace u_navigator_backend.API.Controllers;
-
+[Route("api/comment")]
+[ApiController]
+//[Authorize]
 public class CommentController : ControllerBase
 {
     private readonly ICommentService _service;

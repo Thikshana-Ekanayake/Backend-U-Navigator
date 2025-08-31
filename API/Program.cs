@@ -5,6 +5,7 @@ using System.Security.Authentication;
 using System.Text;
 using u_navigator_backend.Application.Interfaces;
 using u_navigator_backend.Application.Interfaces.Auth;
+using u_navigator_backend.Application.Interfaces.Comment;
 using u_navigator_backend.Application.Interfaces.ConsultantComment;
 using u_navigator_backend.Application.Interfaces.ConsultantQualification;
 using u_navigator_backend.Application.Interfaces.Criteria;
@@ -26,6 +27,7 @@ using u_navigator_backend.Application.Services;
 using u_navigator_backend.Infrastructure;
 using u_navigator_backend.Infrastructure.Configurations;
 using u_navigator_backend.Infrastructure.Repositories;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.Comment;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ConsultantComment;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ConsultantQualification;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.Engagement;
@@ -34,6 +36,7 @@ using u_navigator_backend.Infrastructure.Repositories._Interfaces.Reaction;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.StudentSubjectResult;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.User;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
+using u_navigator_backend.Infrastructure.Repositories.Comment;
 using u_navigator_backend.Infrastructure.Repositories.ConsultantComment;
 using u_navigator_backend.Infrastructure.Repositories.ConsultantQualification;
 using u_navigator_backend.Infrastructure.Repositories.Criteria;
@@ -177,6 +180,9 @@ builder.Services.AddScoped<IReactionService, ReactionService>();
 builder.Services.AddScoped<IConsultantCommentRepository, ConsultantCommentRepository>();
 builder.Services.AddScoped<IConsultantCommentService, ConsultantCommentService>();
 
+builder.Services.AddScoped<ICommentRepository, CommentRepository>();
+builder.Services.AddScoped<ICommentService, CommentService>();
+
 //var uploadsRoot = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads");
 //Directory.CreateDirectory(uploadsRoot);
 
@@ -185,6 +191,8 @@ builder.Services.AddScoped<IConsultantCommentService, ConsultantCommentService>(
 
 builder.Services.AddScoped<ICommunityPostRepository, CommunityPostRepository>();
 builder.Services.AddScoped<ICommunityPostService, CommunityPostService>();
+
+
 
 
 var app = builder.Build();

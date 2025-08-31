@@ -4,6 +4,8 @@ using u_navigator_backend.Application.Interfaces.Reaction;
 
 namespace u_navigator_backend.API.Controllers;
 
+[ApiController]
+[Route("api/reaction")]
 public class ReactionController:ControllerBase
 {
     private readonly IReactionService _service;
