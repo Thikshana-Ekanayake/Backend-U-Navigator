@@ -6,6 +6,7 @@ public interface IResultsRepository
 {
     Task<string> CreateAsync(EResults entity);
     Task<EResults?> GetByIdAsync(string id);
+    Task<List<EResults>> GetByIdsAsync(IEnumerable<string> ids);
     Task<EResults?> GetByMetaCodeAsync(string metaCode);
     Task<List<EResults>> GetAllAsync(int skip = 0, int limit = 100);
     Task<bool> UpdateAsync(EResults entity);

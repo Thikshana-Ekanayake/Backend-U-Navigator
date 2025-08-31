@@ -2,14 +2,27 @@ using u_navigator_backend.Application.DTOs.StudentSubjectResult;
 using u_navigator_backend.Application.Interfaces.StudentSubjectResult;
 using u_navigator_backend.Domain.Models.StudentSubjectResult;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.StudentSubjectResult;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Result;
+using u_navigator_backend.Infrastructure.Repositories.Interfaces.Subject;
+using u_navigator_backend.Infrastructure.Repositories.Result;
 
 namespace u_navigator_backend.Application.Services;
 
 public class StudentSubjectResultService : IStudentSubjectResultService
 {
     private readonly IStudentSubjectResultRepository _repo;
+    private readonly ISubjectRepository _subjectRepo;
+    private readonly IResultsRepository _resultRepo;
 
-    public StudentSubjectResultService(IStudentSubjectResultRepository repo) => _repo = repo;
+    public StudentSubjectResultService(
+        IStudentSubjectResultRepository repo,
+        ISubjectRepository subjectRepo,
+        IResultsRepository resultRepo)
+    {
+        _repo = repo;
+        _subjectRepo = subjectRepo;
+        _resultRepo = resultRepo;
+    }
 
 
     public async Task<StudentSubjectResultDto> CreateAsync(CreateStudentSubjectResultDto dto)
@@ -27,13 +40,68 @@ public class StudentSubjectResultService : IStudentSubjectResultService
         var saved = await _repo.GetByIdAsync(newId)
                     ?? throw new InvalidOperationException("Failed to load created StudentSubjectResult.");
 
-        return ToDto(saved);
+        // Enrich names for the single item (optional)
+        var subjectName = "";
+        var resultName = "";
+
+        if (!string.IsNullOrWhiteSpace(saved.SubjectId))
+        {
+            var subjects = await _subjectRepo.GetByIdsAsync(new[] { saved.SubjectId });
+            subjectName = subjects.FirstOrDefault()?.Name ?? "";
+        }
+        if (!string.IsNullOrWhiteSpace(saved.ResultId))
+        {
+            var results = await _resultRepo.GetByIdsAsync(new[] { saved.ResultId });
+            resultName = results.FirstOrDefault()?.Name ?? "";
+        }
+
+        return new StudentSubjectResultDto
+        {
+            Id = saved.Id,
+            StudentId = saved.StudentId,
+            SubjectId = saved.SubjectId,
+            SubjectName = subjectName,
+            ResultId = saved.ResultId,
+            ResultName = resultName
+        };
     }
-    
+
     public async Task<List<StudentSubjectResultDto>> GetByStudentIdAsync(string studentId)
     {
         var results = await _repo.GetByStudentIdAsync(studentId);
-        return results.Select(ToDto).ToList();
+
+        if (results == null || results.Count == 0)
+            return new List<StudentSubjectResultDto>();
+
+        var subjectIds = results.Select(r => r.SubjectId)
+                                .Where(id => !string.IsNullOrWhiteSpace(id))
+                                .Distinct()
+                                .ToList();
+
+        var resultIds = results.Select(r => r.ResultId)
+                               .Where(id => !string.IsNullOrWhiteSpace(id))
+                               .Distinct()
+                               .ToList();
+
+        // Fetch in parallel to avoid N+1
+        var subjectsTask = _subjectRepo.GetByIdsAsync(subjectIds);
+        var resultTypesTask = _resultRepo.GetByIdsAsync(resultIds);
+        await Task.WhenAll(subjectsTask, resultTypesTask);
+
+        var subjectNameById = (await subjectsTask).ToDictionary(s => s.Id, s => s.Name);
+        var resultNameById = (await resultTypesTask).ToDictionary(r => r.Id, r => r.MetaCode);
+
+        return results.Select(r => new StudentSubjectResultDto
+        {
+            Id = r.Id,
+            StudentId = r.StudentId,
+
+            SubjectId = r.SubjectId,
+            SubjectName = subjectNameById.TryGetValue(r.SubjectId, out var sName) ? sName : string.Empty,
+
+            ResultId = r.ResultId,
+            ResultName = resultNameById.TryGetValue(r.ResultId, out var rMetaCode) ? rMetaCode : string.Empty
+        }).ToList();
     }
 
     public async Task<bool> UpdateAsync(string id, UpdateStudentSubjectResultDto dto)

@@ -56,6 +56,14 @@ public class SubjectRepository : ISubjectRepository
         return await _subjects.Find(filter, opts).Limit(1).FirstOrDefaultAsync();
     }
 
+    public async Task<List<Domain.Models.Subject.Subject?>> GetByIdsAsync(IEnumerable<string> ids)
+    {
+        var idList = ids.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().ToList();
+        if (idList.Count == 0) return new List<Domain.Models.Subject.Subject?>();
+        var filter = Builders<Domain.Models.Subject.Subject?>.Filter.In(s => s.Id, idList);
+        return await _subjects.Find(filter).ToListAsync();
+    }
+
     public async Task<Domain.Models.Subject.Subject?> GetByMetaCodeAsync(string metaCode)
     {
         var filter = Builders<Domain.Models.Subject.Subject>.Filter.Eq(s => s.MetaCode, metaCode);

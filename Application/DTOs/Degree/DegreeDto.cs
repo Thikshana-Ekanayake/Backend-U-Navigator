@@ -12,7 +12,9 @@ public class DegreeDto
     public string Description { get; set; }
     public string ImageUrl { get; set; }
     public string OlCriteriaDescription { get; set; }
+    public int OlCriteriaMinCount { get; set; }
     public string AlCriteriaDescription { get; set; }
+    public int AlCriteriaMinCount { get; set; }
     public string Duration { get; set; }
     public string DegreeType { get; set; }
     public List<string> Stream { get; set; } = new();

@@ -43,6 +43,14 @@ public class ResultsRepository : IResultsRepository
         return await _results.Find(filter, opts).Limit(1).FirstOrDefaultAsync();
     }
 
+    public async Task<List<EResults>> GetByIdsAsync(IEnumerable<string> ids)
+    {
+        var idList = ids.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().ToList();
+        if (idList.Count == 0) return new List<EResults>();
+        var filter = Builders<EResults>.Filter.In(r => r.Id, idList);
+        return await _results.Find(filter).ToListAsync();
+    }
+
     public async Task<EResults?> GetByMetaCodeAsync(string metaCode)
     {
         var filter = Builders<EResults>.Filter.Eq(x => x.MetaCode, metaCode);

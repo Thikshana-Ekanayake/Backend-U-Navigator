@@ -30,7 +30,13 @@ public class Degree
     
     [BsonElement("Al_criteria_description")]
     public string AlCriteriaDescription { get; set; }
+
+    [BsonElement("Ol_criteria_min_count")]
+    public int OlCriteriaMinCount { get; set; } 
     
+    [BsonElement("Al_criteria_min_count")]
+    public int AlCriteriaMinCount { get; set; }   
+
     [BsonElement("duration")]
     public string Duration { get; set; } = string.Empty;
 

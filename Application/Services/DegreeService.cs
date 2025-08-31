@@ -53,6 +53,8 @@ public class DegreeService : IDegreeService
             ImageUrl = dto.ImageUrl,
 
             // NEW FIELDS
+            OlCriteriaMinCount = dto.OlCriteriaMinCount,   // NEW
+            AlCriteriaMinCount = dto.AlCriteriaMinCount,   // NEW
             Duration = dto.Duration,
             DegreeType = dto.DegreeType,
             Stream = dto.Stream ?? new List<string>(),
@@ -63,25 +65,20 @@ public class DegreeService : IDegreeService
 
         await _degreeRepo.AddAsync(entity);
 
-        // Resolve university meta for the dto
         var fac = await _facultyRepo.GetByIdAsync(entity.FacultyId);
         var uniId = fac?.UniversityId ?? string.Empty;
-        var uniName = string.Empty;
+
+        string uniName = string.Empty, uniLogoUrl = string.Empty;
         if (!string.IsNullOrWhiteSpace(uniId))
         {
             var uni = await _universityRepo.GetByIdAsync(uniId);
             uniName = uni?.Name ?? string.Empty;
-        }
-        
-        string uniLogoUrl = string.Empty;
-        if (!string.IsNullOrWhiteSpace(uniId))
-        {
-            var uni = await _universityRepo.GetByIdAsync(uniId);
             uniLogoUrl = uni?.LogoUrl ?? string.Empty;
         }
 
         return MapToDto(entity, uniId, uniName, uniLogoUrl);
     }
+
 
     public async Task<DegreeDto?> GetByIdAsync(string id)
     {
@@ -266,7 +263,6 @@ public class DegreeService : IDegreeService
 
         var newUni = (dto.UniCode ?? string.Empty).Trim();
 
-        // prevent duplicate UniCode if changed
         if (!string.Equals(existing.UniCode, newUni, StringComparison.OrdinalIgnoreCase)
             && await _degreeRepo.ExistsByUniCodeAsync(newUni))
             throw new InvalidOperationException($"Degree with uni_code '{newUni}' already exists.");
@@ -278,6 +274,8 @@ public class DegreeService : IDegreeService
         existing.AlCriteriaDescription = dto.AlCriteriaDescription;
 
         // NEW FIELDS
+        existing.OlCriteriaMinCount = dto.OlCriteriaMinCount;   // NEW
+        existing.AlCriteriaMinCount = dto.AlCriteriaMinCount;   // NEW
         existing.Duration = dto.Duration;
         existing.DegreeType = dto.DegreeType;
         existing.Stream = dto.Stream ?? new List<string>();
@@ -289,9 +287,9 @@ public class DegreeService : IDegreeService
         var fac = await _facultyRepo.GetByIdAsync(existing.FacultyId);
         var uniId = fac?.UniversityId ?? string.Empty;
 
-        // Keep update lightweight; UniversityName optional for update return
         return MapToDto(existing, uniId);
     }
+
 
     public Task<bool> DeleteAsync(string id) => WrapDeleteAsync(id);
 
@@ -321,7 +319,11 @@ public class DegreeService : IDegreeService
     }
 
     // --- Mapping helpers ---
-    private static DegreeDto MapToDto(Degree e, string? universityId, string? universityName,string? universityLogoUrl) => new DegreeDto
+    private static DegreeDto MapToDto(
+    Degree e,
+    string? universityId,
+    string? universityName,
+    string? universityLogoUrl) => new DegreeDto
     {
         Id = e.Id,
         FacultyId = e.FacultyId,
@@ -333,11 +335,14 @@ public class DegreeService : IDegreeService
         Description = e.Description,
         ImageUrl = e.ImageUrl,
         OlCriteriaDescription = e.OlCriteriaDescription,
+        OlCriteriaMinCount = e.OlCriteriaMinCount,   // NEW
         AlCriteriaDescription = e.AlCriteriaDescription,
+        AlCriteriaMinCount = e.AlCriteriaMinCount,   // NEW
         Duration = e.Duration,
         DegreeType = e.DegreeType,
         Stream = e.Stream ?? new()
     };
+
 
     // Convenience overload used by list endpoints / lightweight paths
     private static DegreeDto MapToDto(Degree e, string? universityId) =>
