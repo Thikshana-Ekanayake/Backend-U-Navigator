@@ -28,6 +28,20 @@ namespace u_navigator_backend.Domain.Models.User
         [BsonElement("nic")]
         public string? NIC { get; set; } = string.Empty;
 
+        // + add at the end of the class
+        [BsonElement("profile_image_file_id")]
+        public string? ProfileImageFileId { get; set; }
+
+        [BsonElement("profile_image_url")]
+        public string? ProfileImageUrl { get; set; } // e.g., /api/user/profile-image/{id}
+
+        [BsonElement("profile_image_content_type")]
+        public string? ProfileImageContentType { get; set; }
+
+        [BsonElement("profile_image_size")]
+        public long? ProfileImageSize { get; set; }
+
+
 
     }
 }
