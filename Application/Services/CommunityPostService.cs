@@ -5,6 +5,11 @@ using u_navigator_backend.Domain.Models.Posts;
 using u_navigator_backend.Infrastructure.Repositories.Interfaces.Posts;
 using u_navigator_backend.Infrastructure.Storage;
 
+using u_navigator_backend.Application.DTOs.Comment;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.Comment;
+using u_navigator_backend.Infrastructure.Repositories._Interfaces.Reaction;
+using CommentEntity = u_navigator_backend.Domain.Models.Comment.Comment;
+
 namespace u_navigator_backend.Application.Services
 {
     public class CommunityPostService : ICommunityPostService
@@ -16,11 +21,16 @@ namespace u_navigator_backend.Application.Services
 
         private readonly ICommunityPostRepository _repo;
         private readonly IImageStore _imageStore;
+        
+        private readonly ICommentRepository _commentRepo;
+        private readonly IReactionRepository _reactionRepo;
 
-        public CommunityPostService(ICommunityPostRepository repo, IImageStore imageStore)
+        public CommunityPostService(ICommunityPostRepository repo, IImageStore imageStore, ICommentRepository commentRepo, IReactionRepository reactionRepo)
         {
             _repo = repo;
             _imageStore = imageStore;
+            _commentRepo = commentRepo;
+            _reactionRepo = reactionRepo;
         }
 
         public async Task<CommunityPostDto> CreateFromFileAsync(CreateCommunityPostForm form, CancellationToken ct = default)
@@ -72,6 +82,42 @@ namespace u_navigator_backend.Application.Services
             var list = await _repo.GetByDegreeIdAsync(degreeId);
             return list.Select(ToDto).ToList();
         }
+        
+        private async Task<List<CommunityPostDto>> BuildDtosAsync(List<CommunityPost> posts)
+        {
+            var tasks = posts.Select(BuildDtoAsync);
+            var results = await Task.WhenAll(tasks);
+            return results.ToList();
+        }
+
+        private async Task<CommunityPostDto> BuildDtoAsync(CommunityPost p)
+        {
+            // fetch comments for this post
+            var comments = await _commentRepo.GetByPostIdAsync(p.Id);
+            var commentDtos = comments.Select(MapComment).ToList();
+
+            // count reactions for this post
+            var reactions = await _reactionRepo.GetByPostIdAsync(p.Id);
+            var reactionCount = reactions?.Count ?? 0;
+
+            // base post dto
+            var dto = ToDto(p);
+            dto.Comments = commentDtos;
+            dto.ReactionCount = reactionCount;
+            return dto;
+        }
+
+        private static CommentDto MapComment(CommentEntity c) => new()
+        {
+            Id = c.Id,
+            UserId = c.UserId,
+            PostId = c.PostId,
+            CommentText = c.CommentText,
+            ActiveStatus = c.ActiveStatus,
+            CreatedAt = c.CreatedAt,
+            UpdatedAt = c.UpdatedAt
+        };
+
 
         private static CommunityPostDto ToDto(CommunityPost p) => new()
         {

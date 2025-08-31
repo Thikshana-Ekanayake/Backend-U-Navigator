@@ -10,6 +10,24 @@ public class CommentRepository : ICommentRepository
     public CommentRepository(MongoDBContext dbContext)
     {
         _comments = dbContext.Comments;
+        
+        _comments.Indexes.CreateMany(new[]
+        {
+            // query by PostId (most common when fetching comments for a post)
+            new CreateIndexModel<Domain.Models.Comment.Comment>(
+                Builders<Domain.Models.Comment.Comment>.IndexKeys.Ascending(x => x.PostId).Descending(x => x.CreatedAt),
+                new CreateIndexOptions { Name = "ix_post_created" }),
+
+            // query by UserId (optional: if you later show "all comments by user")
+            new CreateIndexModel<Domain.Models.Comment.Comment>(
+                Builders<Domain.Models.Comment.Comment>.IndexKeys.Ascending(x => x.UserId).Descending(x => x.CreatedAt),
+                new CreateIndexOptions { Name = "ix_user_created" }),
+
+            // fallback sort index
+            new CreateIndexModel<Domain.Models.Comment.Comment>(
+                Builders<Domain.Models.Comment.Comment>.IndexKeys.Descending(x => x.CreatedAt),
+                new CreateIndexOptions { Name = "ix_created_at" })
+        });
     }
 
     public async Task<Domain.Models.Comment.Comment> CreateAsync(Domain.Models.Comment.Comment entity)

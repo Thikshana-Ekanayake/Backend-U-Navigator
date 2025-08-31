@@ -22,7 +22,8 @@ namespace u_navigator_backend.Infrastructure.Repositories.Posts
                     new CreateIndexOptions { Name = "ix_user_created" }),
                 new CreateIndexModel<CommunityPost>(
                     Builders<CommunityPost>.IndexKeys.Ascending(x => x.DegreeId).Descending(x => x.CreatedAt),
-                    new CreateIndexOptions { Name = "ix_degree_created" })
+                    new CreateIndexOptions { Name = "ix_degree_created" }),
+                
                 
             });
         }
