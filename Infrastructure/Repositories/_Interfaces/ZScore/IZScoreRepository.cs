@@ -21,4 +21,9 @@ public interface IZScoreRepository
 
     // Optional: check duplicate triplet
     Task<bool> TripletExistsAsync(string districtId, string degreeId, int year, string? excludeId = null);
+    
+    Task<List<Domain.Models.ZScore.ZScore>> GetByDegreeIdAsync(
+        string degreeId,
+        int skip = 0,
+        int limit = 100);
 }

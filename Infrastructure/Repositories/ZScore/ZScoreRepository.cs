@@ -109,6 +109,23 @@ public class ZScoreRepository : IZScoreRepository
             .Limit(limit)
             .ToListAsync();
     }
+    
+    public async Task<List<Domain.Models.ZScore.ZScore>> GetByDegreeIdAsync(
+        string degreeId, int skip = 0, int limit = 100)
+    {
+        var filter = Builders<Domain.Models.ZScore.ZScore>.Filter.Eq(z => z.DegreeId, degreeId);
+
+        // Sort to make results deterministic/useful:
+        // 1) Newest year first
+        // 2) Then most recently created (in case multiples exist per year)
+        return await _zscores
+            .Find(filter)
+            .SortByDescending(z => z.Year)
+            .ThenByDescending(z => z.CreatedAt)
+            .Skip(skip)
+            .Limit(limit)
+            .ToListAsync();
+    }
 
     public async Task<bool> UpdateAsync(Domain.Models.ZScore.ZScore entity)
     {

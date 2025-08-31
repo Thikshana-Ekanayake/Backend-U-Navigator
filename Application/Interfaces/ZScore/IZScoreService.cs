@@ -12,6 +12,8 @@ public interface IZScoreService
         int? year = null,
         int skip = 0,
         int limit = 100);
+    
+    Task<IReadOnlyList<ZScoreDto>> GetByDegreeIdAsync(string degreeId, int skip = 0, int limit = 100);
 
     Task<bool> UpdateAsync(string id, UpdateZScoreDto dto);
     Task<bool> DeleteAsync(string id);

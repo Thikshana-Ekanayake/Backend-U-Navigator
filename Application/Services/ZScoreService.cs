@@ -1,6 +1,7 @@
 using u_navigator_backend.Application.DTOs.ZScore;
 using u_navigator_backend.Application.Interfaces.ZScore;
 using u_navigator_backend.Infrastructure.Repositories._Interfaces.ZScore;
+using System.Linq;
 
 namespace u_navigator_backend.Application.Services;
 
@@ -58,6 +59,12 @@ public class ZScoreService : IZScoreService
         return list.Select(ToDto).ToList();
     }
 
+    public async Task<IReadOnlyList<ZScoreDto>> GetByDegreeIdAsync(string degreeId, int skip = 0, int limit = 100)
+    {
+        var list = await _repo.GetByDegreeIdAsync(degreeId, skip, limit);
+        return list.Select(ToDto).ToList();
+    }
+    
     public async Task<bool> UpdateAsync(string id, UpdateZScoreDto dto)
     {
         // fetch existing

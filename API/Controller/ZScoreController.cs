@@ -59,6 +59,18 @@ public class ZScoreController : ControllerBase
         return Ok(list);
     }
 
+    [HttpGet("by-degree/{degreeId}")]
+    public async Task<IActionResult> GetByDegreeId(
+        string degreeId,
+        [FromQuery] int skip = 0,
+        [FromQuery] int limit = 100)
+    {
+        if (string.IsNullOrWhiteSpace(degreeId))
+            return BadRequest("degreeId is required.");
+
+        var items = await _service.GetByDegreeIdAsync(degreeId, skip, limit);
+        return Ok(items);
+    }
     
     [HttpPut("{id}")]
     public async Task<IActionResult> Update(string id, [FromBody] UpdateZScoreDto payload)
