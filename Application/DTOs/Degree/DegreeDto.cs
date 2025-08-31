@@ -17,5 +17,7 @@ public class DegreeDto
     public int AlCriteriaMinCount { get; set; }
     public string Duration { get; set; }
     public string DegreeType { get; set; }
+    public long InterestCount { get; set; }
+    public long EngagementCount { get; set; }
     public List<string> Stream { get; set; } = new();
 }

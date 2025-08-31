@@ -150,42 +150,63 @@ public class DegreeService : IDegreeService
     //
     //     return result;
     // }
-    
+
     public async Task<IReadOnlyList<DegreeDto>> GetAllAsync()
     {
         var degrees = await _degreeRepo.GetAllAsync();
         if (degrees.Count == 0) return Array.Empty<DegreeDto>();
 
+        // 1) Resolve faculty -> university + uni metadata (name, logo) in bulk
         var facultyIds = degrees.Select(d => d.FacultyId).Distinct().ToList();
         var faculties = await _facultyRepo.GetByIdsAsync(facultyIds);
         var facultyToUniId = faculties.ToDictionary(f => f.Id, f => f.UniversityId ?? string.Empty);
 
-        // NEW: get all university names in one go
         var uniIds = facultyToUniId.Values.Where(id => !string.IsNullOrEmpty(id)).Distinct().ToList();
-
-        
         var universities = await _universityRepo.GetByIdsAsync(uniIds);
         var uniIdToName = universities.ToDictionary(u => u.Id, u => u.Name ?? string.Empty);
         var uniIdToLogoUrl = universities.ToDictionary(u => u.Id, u => u.LogoUrl ?? string.Empty);
 
+        // 2) Count interest & engagement per degree in parallel
+        //    (If you have bulk repo methods, prefer those. This works without them.)
+        var degreeIds = degrees.Select(d => d.Id).Where(id => !string.IsNullOrEmpty(id)).ToList();
+
+        var interestTasks = degreeIds.ToDictionary(
+            id => id!,
+            id => _interestRepo.CountByDegreeIdAsync(id!));
+
+        var engagementTasks = degreeIds.ToDictionary(
+            id => id!,
+            id => _engagementRepo.CountByDegreeIdAsync(id!));
+
+        await Task.WhenAll(interestTasks.Values.Concat(engagementTasks.Values));
+
+        var interestMap = interestTasks.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Result);
+        var engagementMap = engagementTasks.ToDictionary(kvp => kvp.Key, kvp => kvp.Value.Result);
+
+        // 3) Build DTOs
         var result = new List<DegreeDto>(degrees.Count);
         foreach (var d in degrees)
         {
             facultyToUniId.TryGetValue(d.FacultyId, out var uniId);
+
             string uniName = string.Empty;
             if (!string.IsNullOrEmpty(uniId))
                 uniIdToName.TryGetValue(uniId, out uniName);
-            
+
             string uniLogoUrl = string.Empty;
             if (!string.IsNullOrEmpty(uniId))
                 uniIdToLogoUrl.TryGetValue(uniId, out uniLogoUrl);
 
-            // IMPORTANT: use the 3-arg mapper so we include the name
-            result.Add(MapToDto(d, uniId, uniName, uniLogoUrl));
+            var id = d.Id ?? string.Empty;
+            interestMap.TryGetValue(id, out var ic);
+            engagementMap.TryGetValue(id, out var ec);
+
+            result.Add(MapToDto(d, uniId, uniName, uniLogoUrl, ic, ec));
         }
 
         return result;
     }
+
 
     public async Task<IReadOnlyList<DegreeDto>> GetByFacultyAsync(string facultyId)
     {
@@ -323,7 +344,9 @@ public class DegreeService : IDegreeService
     Degree e,
     string? universityId,
     string? universityName,
-    string? universityLogoUrl) => new DegreeDto
+    string? universityLogoUrl,
+    long interestCount = 0,
+    long engagementCount = 0) => new DegreeDto
     {
         Id = e.Id,
         FacultyId = e.FacultyId,
@@ -335,18 +358,20 @@ public class DegreeService : IDegreeService
         Description = e.Description,
         ImageUrl = e.ImageUrl,
         OlCriteriaDescription = e.OlCriteriaDescription,
-        OlCriteriaMinCount = e.OlCriteriaMinCount,   // NEW
+        OlCriteriaMinCount = e.OlCriteriaMinCount,
         AlCriteriaDescription = e.AlCriteriaDescription,
-        AlCriteriaMinCount = e.AlCriteriaMinCount,   // NEW
+        AlCriteriaMinCount = e.AlCriteriaMinCount,
         Duration = e.Duration,
         DegreeType = e.DegreeType,
-        Stream = e.Stream ?? new()
+        Stream = e.Stream ?? new(),
+        InterestCount = interestCount,
+        EngagementCount = engagementCount
     };
 
-
-    // Convenience overload used by list endpoints / lightweight paths
+    // Convenience overload
     private static DegreeDto MapToDto(Degree e, string? universityId) =>
-        MapToDto(e, universityId, null,null);
+        MapToDto(e, universityId, null, null);
+
 
     // --- Cursor helpers (opaque Base64 JSON) ---
     private sealed class CursorPayload
