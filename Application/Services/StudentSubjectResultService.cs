@@ -42,6 +42,7 @@ public class StudentSubjectResultService : IStudentSubjectResultService
 
         // Enrich names for the single item (optional)
         var subjectName = "";
+        var subjectType = "";
         var resultName = "";
 
         if (!string.IsNullOrWhiteSpace(saved.SubjectId))
@@ -49,6 +50,13 @@ public class StudentSubjectResultService : IStudentSubjectResultService
             var subjects = await _subjectRepo.GetByIdsAsync(new[] { saved.SubjectId });
             subjectName = subjects.FirstOrDefault()?.Name ?? "";
         }
+        
+        if (!string.IsNullOrWhiteSpace(saved.SubjectId))
+        {
+            var subjects = await _subjectRepo.GetByIdsAsync(new[] { saved.SubjectId });
+            subjectType = subjects.FirstOrDefault()?.SubjectType ?? "";
+        }
+        
         if (!string.IsNullOrWhiteSpace(saved.ResultId))
         {
             var results = await _resultRepo.GetByIdsAsync(new[] { saved.ResultId });
@@ -61,6 +69,7 @@ public class StudentSubjectResultService : IStudentSubjectResultService
             StudentId = saved.StudentId,
             SubjectId = saved.SubjectId,
             SubjectName = subjectName,
+            SubjectType = subjectType,
             ResultId = saved.ResultId,
             ResultName = resultName
         };
@@ -89,6 +98,7 @@ public class StudentSubjectResultService : IStudentSubjectResultService
         await Task.WhenAll(subjectsTask, resultTypesTask);
 
         var subjectNameById = (await subjectsTask).ToDictionary(s => s.Id, s => s.Name);
+        var subjectTypeById = (await subjectsTask).ToDictionary(s => s.Id, s => s.SubjectType);
         var resultNameById = (await resultTypesTask).ToDictionary(r => r.Id, r => r.MetaCode);
 
         return results.Select(r => new StudentSubjectResultDto
@@ -98,6 +108,7 @@ public class StudentSubjectResultService : IStudentSubjectResultService
 
             SubjectId = r.SubjectId,
             SubjectName = subjectNameById.TryGetValue(r.SubjectId, out var sName) ? sName : string.Empty,
+            SubjectType = subjectTypeById.TryGetValue(r.SubjectId, out var sType) ? sType : string.Empty,
 
             ResultId = r.ResultId,
             ResultName = resultNameById.TryGetValue(r.ResultId, out var rMetaCode) ? rMetaCode : string.Empty
