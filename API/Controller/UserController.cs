@@ -62,7 +62,7 @@ namespace u_navigator_backend.API.Controllers
         // GET /api/user/profile-image/{id}  -> stream from GridFS (same style as CommunityPostController)
         [AllowAnonymous] // optional; keep if you want everyone to view profile pics
         [HttpGet("profile-image/{id}")]
-        public async Task<IActionResult> GetProfileImage(string id, [FromServices] IImageStore imageStore, CancellationToken ct)
+        public async Task<IActionResult> GetProfileImage(string id, [FromServices] IProfileImageStore imageStore, CancellationToken ct)
         {
             var res = await imageStore.DownloadAsync(id, ct);
             if (res is null) return NotFound();
