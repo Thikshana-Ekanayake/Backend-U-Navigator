@@ -88,7 +88,8 @@ namespace u_navigator_backend.Application.Services
                 {
                     UserId = user.Id,
                     StreamId = registerDto.StreamId!,
-                    DistrictId = registerDto.DistrictId!
+                    DistrictId = registerDto.DistrictId!,
+                    ZScore = registerDto.ZScore,
                 };
                 await _studentRepository.AddStudentAsync(student);
                 user.RoleDataId = student.Id; // Store reference to student data

@@ -30,6 +30,7 @@
         // For Student
         public string StreamId { get; set; } = string.Empty;
         public string DistrictId { get; set; } = string.Empty;
+        public decimal ZScore { get; set; } = 0m;
     }
 
     public class LoginDto
