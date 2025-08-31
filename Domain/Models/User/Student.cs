@@ -20,6 +20,9 @@ public class Student
     // FK to District collection
     [BsonElement("district_id"),   BsonRepresentation(BsonType.ObjectId)]
     public string DistrictId { get; set; } = string.Empty;
+    // FK to District collection
+    [BsonElement("z_score"),   BsonRepresentation(BsonType.ObjectId)]
+    public string ZScore { get; set; } = string.Empty;
 
     //[BsonElement("created_at")]
     //public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
