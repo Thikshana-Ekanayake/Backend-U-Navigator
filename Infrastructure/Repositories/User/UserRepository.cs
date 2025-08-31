@@ -17,6 +17,7 @@ namespace u_navigator_backend.Infrastructure.Repositories.User
         {
             return await _users.Find(u => u.Id == id).FirstOrDefaultAsync();
         }
+        
 
         public async Task<User?> GetUserByEmailAsync(string email)
         {

@@ -18,7 +18,19 @@ namespace u_navigator_backend.API.Controllers
             _userService = userService;
             _userGeneralService = userGeneralService;
         }
+        
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(string id, CancellationToken ct)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+                return BadRequest(new { message = "id is required" });
 
+            var user = await _userService.GetUserByIdAsync(id);
+            if (user is null)
+                return NotFound(new { message = "User not found" });
+
+            return Ok(user);
+        }
 
         [HttpGet("profile")]
         public async Task<IActionResult> GetProfile()
