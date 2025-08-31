@@ -79,6 +79,6 @@ namespace u_navigator_backend.Infrastructure
         public IMongoCollection<EResults> Results =>  _resultDataDb.GetCollection<EResults>("Results");
         public IMongoCollection<Criteria> Criteria =>  _resultDataDb.GetCollection<Criteria>("Criteria");
         public IMongoCollection<ZScore> ZScores =>  _resultDataDb.GetCollection<ZScore>("ZScores");
-        public IMongoCollection<StudentSubjectResult> StudentSubjectResults =>  _resultDataDb.GetCollection<StudentSubjectResult>("Student_Subject_Results");
+        public IMongoCollection<StudentSubjectResult> StudentSubjectResults =>  _resultDataDb.GetCollection<StudentSubjectResult>("StudentSubjectResults");
     }
 }
