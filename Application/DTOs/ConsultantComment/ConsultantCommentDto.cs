@@ -10,4 +10,6 @@ public class ConsultantCommentDto
     public string ActiveStatus { get; set; } = "active";
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
+    
+    public int ReactionCount { get; set; } 
 }

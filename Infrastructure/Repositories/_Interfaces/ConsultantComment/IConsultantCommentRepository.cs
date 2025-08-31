@@ -10,4 +10,6 @@ public interface IConsultantCommentRepository
     Task<List<Domain.Models.ConsultantComment.ConsultantComment>> GetByConsultantIdAsync(string consultantId);
     Task<List<Domain.Models.ConsultantComment.ConsultantComment>> GetByUserIdAsync(string userId);
     Task<List<Domain.Models.ConsultantComment.ConsultantComment>> GetByDegreeIdAsync(string degreeId);
+
+
 }
